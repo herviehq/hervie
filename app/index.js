@@ -9,7 +9,7 @@ import {
   Inter_700Bold,
 } from '@expo-google-fonts/inter';
 
-export default function App() {
+export default function Index() {
   const [hasCameraPermission, setHasCameraPermission] = useState(null);
   const [camera, setCamera] = useState(null);
 
@@ -39,7 +39,7 @@ export default function App() {
       <View style={styles.titles}>
         <Image
           style={styles.logo}
-          source={require('./assets/imagotipo_white.png')}
+          source={require('../assets/imagotipo_white.png')}
         />
         <Text style={styles.title}>
           Acercá el código de barras del producto a la cámara del teléfono.
