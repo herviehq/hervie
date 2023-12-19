@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "hervie",
+    "name": "Hervie",
     "slug": "hervie",
-    "version": "1.0.0",
+    "version": "0.0.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "scheme": "app-scheme",
     "splash": {
       "image": "./assets/splash.png",

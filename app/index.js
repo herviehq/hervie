@@ -1,5 +1,12 @@
 import { useState, useEffect } from 'react';
-import { StyleSheet, Text, View, Image, Alert } from 'react-native';
+import {
+  StyleSheet,
+  Text,
+  View,
+  Image,
+  Alert,
+  useWindowDimensions,
+} from 'react-native';
 import { StatusBar } from 'react-native';
 import { Camera, CameraType } from 'expo-camera';
 import {
@@ -13,6 +20,9 @@ export default function Index() {
   const [hasCameraPermission, setHasCameraPermission] = useState(null);
   const [camera, setCamera] = useState(null);
 
+  const { height } = useWindowDimensions();
+  const width = Math.round((height / 16) * 9);
+
   useEffect(() => {
     (async () => {
       const cameraStatus = await Camera.requestCameraPermissionsAsync();
@@ -21,7 +31,7 @@ export default function Index() {
   }, []);
 
   const onBarCodeRead = (e) => {
-    Alert.alert('Barcode value is' + e.data, 'Barcode type is' + e.type);
+    Alert.alert('Escaneaste un código!!', 'El código es: ' + e.data);
   };
 
   let [fontsLoaded, fontError] = useFonts({
@@ -39,7 +49,7 @@ export default function Index() {
       <View style={styles.titles}>
         <Image
           style={styles.logo}
-          source={require('../assets/imagotipo_white.png')}
+          source={require('../assets/imagotipo.png')}
         />
         <Text style={styles.title}>
           Acercá el código de barras del producto a la cámara del teléfono.
@@ -48,7 +58,10 @@ export default function Index() {
       <View style={styles.stage}></View>
       <Camera
         ref={(ref) => setCamera(ref)}
-        style={styles.camera}
+        style={{
+          width: width,
+          height: '100%',
+        }}
         type={CameraType.back}
         ratio='16:9'
         onBarCodeScanned={onBarCodeRead}
@@ -63,21 +76,23 @@ const styles = StyleSheet.create({
     backgroundColor: '#222227',
     alignItems: 'center',
     justifyContent: 'flex-start',
-    paddingTop: StatusBar.currentHeight,
   },
   titles: {
-    position: 'relative',
+    position: 'absolute',
+    // top: 20,
     paddingTop: 20,
     paddingBottom: 20,
     zIndex: 2,
     alignItems: 'center',
+    justifyContent: 'center',
     width: '100%',
-    backgroundColor: '#222227',
+    // borderRadius: 20,
+    backgroundColor: '#fff',
   },
   title: {
     fontFamily: 'Inter_300Light',
     fontSize: 18,
-    color: '#fff',
+    color: '#000',
     marginHorizontal: 20,
     width: '75%',
     textAlign: 'center',
@@ -86,9 +101,5 @@ const styles = StyleSheet.create({
   logo: {
     height: 30,
     resizeMode: 'contain',
-  },
-  camera: {
-    flex: 1,
-    width: '100%',
   },
 });
