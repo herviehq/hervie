@@ -7,7 +7,6 @@ import {
   Alert,
   useWindowDimensions,
 } from 'react-native';
-import { StatusBar } from 'react-native';
 import { Camera, CameraType } from 'expo-camera';
 import {
   useFonts,
