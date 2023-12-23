@@ -26,7 +26,8 @@
     "expo-dev-client": "~2.4.12",
     "react-native-gesture-handler": "~2.12.0",
     "react-native-reanimated": "~3.3.0",
-    "@gorhom/bottom-sheet": "4"
+    "@gorhom/bottom-sheet": "4",
+    "expo-barcode-scanner": "~12.5.3"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0"
