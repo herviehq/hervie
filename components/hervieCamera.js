@@ -2,9 +2,8 @@ import { useState, useEffect } from 'react';
 import { Camera, CameraType } from 'expo-camera';
 import { useWindowDimensions } from 'react-native';
 
-export default HervieCamera = ({ onBarCodeScanned }) => {
+export default HervieCamera = ({ onBarCodeScanned, setCamera }) => {
   const [hasCameraPermission, setHasCameraPermission] = useState(null);
-  const [camera, setCamera] = useState(null);
   const { height } = useWindowDimensions();
   const width = Math.round((height / 16) * 9);
 

@@ -10,12 +10,19 @@ import ProductBottomSheet from '../components/productBottomSheet';
 import HervieCamera from '../components/hervieCamera';
 
 export default function Index() {
+  const [camera, setCamera] = useState(null);
   const [scannedCode, setScannedCode] = useState('');
   const [showBottomSheet, setShowBottomSheet] = useState(false);
 
   const onBarCodeRead = (e) => {
     setScannedCode(e.data);
     setShowBottomSheet(true);
+    camera.pausePreview();
+  };
+
+  const onBottomSheetClosed = () => {
+    setShowBottomSheet(false);
+    camera.resumePreview();
   };
 
   let [fontsLoaded, fontError] = useFonts({
@@ -40,14 +47,15 @@ export default function Index() {
         </Text>
       </View>
       <View style={styles.stage}></View>
-      <HervieCamera onBarCodeScanned={onBarCodeRead}></HervieCamera>
+      <HervieCamera
+        onBarCodeScanned={onBarCodeRead}
+        setCamera={setCamera}
+      ></HervieCamera>
 
       {showBottomSheet && (
         <ProductBottomSheet
           scannedCode={scannedCode}
-          close={() => {
-            setShowBottomSheet(false);
-          }}
+          close={onBottomSheetClosed}
         ></ProductBottomSheet>
       )}
     </View>
