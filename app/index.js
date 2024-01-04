@@ -1,38 +1,17 @@
-import { useState, useEffect, useRef, useMemo } from 'react';
-import {
-  StyleSheet,
-  Text,
-  View,
-  Image,
-  Alert,
-  useWindowDimensions,
-} from 'react-native';
-import { Camera, CameraType } from 'expo-camera';
+import { useState, useEffect } from 'react';
+import { StyleSheet, Text, View, Image } from 'react-native';
 import {
   useFonts,
   Inter_300Light,
   Inter_400Regular,
   Inter_700Bold,
 } from '@expo-google-fonts/inter';
-import BottomSheet from '@gorhom/bottom-sheet';
+import ProductBottomSheet from '../components/productBottomSheet';
+import HervieCamera from '../components/hervieCamera';
 
 export default function Index() {
-  const [hasCameraPermission, setHasCameraPermission] = useState(null);
-  const [camera, setCamera] = useState(null);
-  const bottomSheetRef = useRef(null);
-  const snapPoints = useMemo(() => ['25%', '30%'], []);
   const [scannedCode, setScannedCode] = useState('');
   const [showBottomSheet, setShowBottomSheet] = useState(false);
-
-  const { height } = useWindowDimensions();
-  const width = Math.round((height / 16) * 9);
-
-  useEffect(() => {
-    (async () => {
-      const cameraStatus = await Camera.requestCameraPermissionsAsync();
-      setHasCameraPermission(cameraStatus.status === 'granted');
-    })();
-  }, []);
 
   const onBarCodeRead = (e) => {
     setScannedCode(e.data);
@@ -61,35 +40,15 @@ export default function Index() {
         </Text>
       </View>
       <View style={styles.stage}></View>
-      <Camera
-        ref={(ref) => setCamera(ref)}
-        style={{
-          width: width,
-          height: '100%',
-        }}
-        type={CameraType.back}
-        ratio='16:9'
-        onBarCodeScanned={onBarCodeRead}
-      />
+      <HervieCamera onBarCodeScanned={onBarCodeRead}></HervieCamera>
 
       {showBottomSheet && (
-        <BottomSheet
-          ref={bottomSheetRef}
-          index={1}
-          snapPoints={snapPoints}
-          animateOnMount={true}
-          enablePanDownToClose={true}
-          onClose={() => {
+        <ProductBottomSheet
+          scannedCode={scannedCode}
+          close={() => {
             setShowBottomSheet(false);
           }}
-          style={styles.bottomSheet}
-          handleIndicatorStyle={styles.bottomSheetHandle}
-        >
-          <View style={styles.bottomSheetView}>
-            <Text style={styles.scannedText}>Escaneaste un código! 🎉🎉</Text>
-            <Text style={styles.scannedText}>El código es: {scannedCode}</Text>
-          </View>
-        </BottomSheet>
+        ></ProductBottomSheet>
       )}
     </View>
   );
@@ -126,17 +85,5 @@ const styles = StyleSheet.create({
   logo: {
     height: 30,
     resizeMode: 'contain',
-  },
-  bottomSheetHandle: {
-    width: '30%',
-    marginVertical: 10,
-  },
-  scannedText: {
-    fontFamily: 'Inter_400Regular',
-    fontSize: 18,
-    marginVertical: 4,
-  },
-  bottomSheetView: {
-    alignItems: 'center',
   },
 });
