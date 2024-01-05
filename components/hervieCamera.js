@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Camera, CameraType } from 'expo-camera';
-import { useWindowDimensions } from 'react-native';
+import { View, Image, StyleSheet, useWindowDimensions } from 'react-native';
 
 export default HervieCamera = ({ onBarCodeScanned, setCamera }) => {
   const [hasCameraPermission, setHasCameraPermission] = useState(null);
@@ -19,15 +19,36 @@ export default HervieCamera = ({ onBarCodeScanned, setCamera }) => {
   };
 
   return (
-    <Camera
-      ref={(ref) => setCamera(ref)}
-      style={{
-        width: width,
-        height: '100%',
-      }}
-      type={CameraType.back}
-      ratio='16:9'
-      onBarCodeScanned={handleScan}
-    />
+    <View style={styles.cameraView}>
+      <Image
+        style={{
+          width: width,
+          height: '100%',
+          position: 'absolute',
+          zIndex: 0,
+          opacity: 0.3,
+        }}
+        source={require('../assets/camera-stage.png')}
+      />
+      <Camera
+        ref={(ref) => setCamera(ref)}
+        style={{
+          width: width,
+          height: '100%',
+          zIndex: -1,
+        }}
+        type={CameraType.back}
+        ratio='16:9'
+        onBarCodeScanned={handleScan}
+      />
+    </View>
   );
 };
+
+const styles = StyleSheet.create({
+  cameraView: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+});

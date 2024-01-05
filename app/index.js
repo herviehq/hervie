@@ -54,6 +54,7 @@ export default function Index() {
 
       {showBottomSheet && (
         <ProductBottomSheet
+          style={styles.bottomSheet}
           scannedCode={scannedCode}
           close={onBottomSheetClosed}
         ></ProductBottomSheet>
