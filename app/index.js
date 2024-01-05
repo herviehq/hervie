@@ -11,17 +11,15 @@ import HervieCamera from '../components/hervieCamera';
 
 export default function Index() {
   const [camera, setCamera] = useState(null);
-  const [scannedCode, setScannedCode] = useState('');
-  const [showBottomSheet, setShowBottomSheet] = useState(false);
+  const [scannedCode, setScannedCode] = useState(null);
 
   const onBarCodeRead = (e) => {
     setScannedCode(e.data);
-    setShowBottomSheet(true);
     camera.pausePreview();
   };
 
   const onBottomSheetClosed = () => {
-    setShowBottomSheet(false);
+    setScannedCode(null);
     camera.resumePreview();
   };
 
@@ -52,7 +50,7 @@ export default function Index() {
         setCamera={setCamera}
       ></HervieCamera>
 
-      {showBottomSheet && (
+      {scannedCode && (
         <ProductBottomSheet
           style={styles.bottomSheet}
           scannedCode={scannedCode}

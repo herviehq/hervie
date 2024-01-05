@@ -34,8 +34,16 @@ export default ProductBottomSheet = ({ scannedCode, close }) => {
       handleIndicatorStyle={styles.bottomSheetHandle}
     >
       <View style={styles.bottomSheetView}>
-        <Text style={styles.scannedText}>Escaneaste un código! 🎉🎉</Text>
-        <Text style={styles.scannedText}>El código es: {scannedCode}</Text>
+        {scannedCode != '' ? (
+          <>
+            <Text style={styles.scannedText}>Escaneaste un código! 🎉🎉</Text>
+            <Text style={styles.scannedText}>El código es: {scannedCode}</Text>
+          </>
+        ) : (
+          <Text style={styles.scannedText}>
+            Ourrió un error. Intentá nuevamente.
+          </Text>
+        )}
       </View>
     </BottomSheet>
   );
