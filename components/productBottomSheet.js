@@ -34,7 +34,7 @@ export default ProductBottomSheet = ({ scannedCode, close }) => {
       handleIndicatorStyle={styles.bottomSheetHandle}
     >
       <View style={styles.bottomSheetView}>
-        {scannedCode != '' ? (
+        {scannedCode !== '' ? (
           <>
             <Text style={styles.scannedText}>Escaneaste un código! 🎉🎉</Text>
             <Text style={styles.scannedText}>El código es: {scannedCode}</Text>
