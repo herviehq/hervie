@@ -18,7 +18,7 @@ export default HervieCamera = ({ onBarCodeScanned, setCamera }) => {
           width: width,
           height: '100%',
           position: 'absolute',
-          zIndex: 0,
+          zIndex: -1,
           opacity: 0.3,
         }}
         source={require('../assets/camera-stage.png')}
@@ -28,7 +28,7 @@ export default HervieCamera = ({ onBarCodeScanned, setCamera }) => {
         style={{
           width: width,
           height: '100%',
-          zIndex: -1,
+          zIndex: -2,
         }}
         type={CameraType.back}
         ratio='16:9'

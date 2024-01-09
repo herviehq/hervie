@@ -73,7 +73,7 @@ const styles = StyleSheet.create({
     // top: 20,
     paddingTop: 20,
     paddingBottom: 20,
-    zIndex: 2,
+    zIndex: 0,
     alignItems: 'center',
     justifyContent: 'center',
     width: '100%',
