@@ -1,18 +1,11 @@
-import { useState, useEffect } from 'react';
 import { Camera, CameraType } from 'expo-camera';
 import { View, Image, StyleSheet, useWindowDimensions } from 'react-native';
+import { useCameraPermission } from '../hooks/useCameraPermission';
 
 export default HervieCamera = ({ onBarCodeScanned, setCamera }) => {
-  const [hasCameraPermission, setHasCameraPermission] = useState(null);
+  const { hasCameraPermission } = useCameraPermission();
   const { height } = useWindowDimensions();
   const width = Math.round((height / 16) * 9);
-
-  useEffect(() => {
-    (async () => {
-      const cameraStatus = await Camera.requestCameraPermissionsAsync();
-      setHasCameraPermission(cameraStatus.status === 'granted');
-    })();
-  }, []);
 
   const handleScan = (e) => {
     onBarCodeScanned(e);
