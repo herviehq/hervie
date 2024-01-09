@@ -7,6 +7,8 @@ import {
   Inter_700Bold,
 } from '@expo-google-fonts/inter';
 import BottomSheet from '@gorhom/bottom-sheet';
+import ProductShortInfo from './productShortInfo';
+import ProductFullInfo from './productFullInfo';
 
 export default ProductBottomSheet = ({ scannedCode, close }) => {
   const bottomSheetRef = useRef(null);
@@ -43,19 +45,11 @@ export default ProductBottomSheet = ({ scannedCode, close }) => {
       style={styles.bottomSheet}
       handleIndicatorStyle={styles.bottomSheetHandle}
     >
-      <View style={styles.bottomSheetView}>
-        {scannedCode !== '' ? (
-          <>
-            <Text style={styles.scannedText}>Escaneaste un código! 🎉🎉</Text>
-            <Text style={styles.scannedText}>El código es: {scannedCode}</Text>
-            {isExpanded && <Text style={styles.scannedText}>Expanded!!!</Text>}
-          </>
-        ) : (
-          <Text style={styles.scannedText}>
-            Ourrió un error. Intentá nuevamente.
-          </Text>
-        )}
-      </View>
+      {isExpanded ? (
+        <ProductFullInfo scannedCode={scannedCode}></ProductFullInfo>
+      ) : (
+        <ProductShortInfo scannedCode={scannedCode}></ProductShortInfo>
+      )}
     </BottomSheet>
   );
 };
@@ -64,13 +58,5 @@ const styles = StyleSheet.create({
   bottomSheetHandle: {
     width: '30%',
     marginVertical: 10,
-  },
-  scannedText: {
-    fontFamily: 'Inter_400Regular',
-    fontSize: 18,
-    marginVertical: 4,
-  },
-  bottomSheetView: {
-    alignItems: 'center',
   },
 });
