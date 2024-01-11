@@ -2,15 +2,15 @@ import { useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export const useUser = () => {
-  const initialValue = { isLogged: false };
-  const [data, setData] = useState({});
+  const initialValue = { isLogged: false, firstTime: true };
+  const [userData, setUserData] = useState(initialValue);
   const [retrivedFromStorage, setRetrievedFromStorage] = useState(false);
 
   useEffect(() => {
     (async () => {
       try {
         const value = await AsyncStorage.getItem('user');
-        setData(JSON.parse(value) || initialValue);
+        setUserData(JSON.parse(value) || initialValue);
         setRetrievedFromStorage(true);
       } catch (error) {
         console.error('AsyncStorage getItem error:', error);
@@ -18,14 +18,34 @@ export const useUser = () => {
     })();
   }, []);
 
-  const setNewData = async (data) => {
+  // const setNewData = async (data) => {
+  //   try {
+  //     await AsyncStorage.setItem('user', JSON.stringify(data));
+  //     setData(data);
+  //   } catch (error) {
+  //     console.error('AsyncStorage setItem error:', error);
+  //   }
+  // };
+
+  const setIsLogged = async (value) => {
+    const newData = { ...userData, isLogged: value };
     try {
-      await AsyncStorage.setItem('user', JSON.stringify(data));
-      setData(data);
+      await AsyncStorage.setItem('user', JSON.stringify(newData));
+      setUserData(newData);
     } catch (error) {
       console.error('AsyncStorage setItem error:', error);
     }
   };
 
-  return { data, setNewData, retrivedFromStorage };
+  const setFirstTime = async (value) => {
+    const newData = { ...userData, firstTime: value };
+    try {
+      await AsyncStorage.setItem('user', JSON.stringify(newData));
+      setUserData(newData);
+    } catch (error) {
+      console.error('AsyncStorage setItem error:', error);
+    }
+  };
+
+  return { userData, setIsLogged, setFirstTime, retrivedFromStorage };
 };

@@ -19,9 +19,9 @@ import {
 import { StatusBar } from 'expo-status-bar';
 
 export default Index = () => {
-  const { isLogged } = useUser();
+  const { userData } = useUser();
 
-  if (isLogged) {
+  if (userData.isLogged) {
     router.replace('/home');
   }
 
@@ -37,11 +37,11 @@ export default Index = () => {
 
   return (
     <>
-      <StatusBar style="dark" translucent={true} hidden={false} />
+      <StatusBar style='dark' translucent={true} hidden={false} />
       <View style={styles.container}>
         <ImageBackground
           source={require('../assets/wall-green.png')}
-          resizeMode="cover"
+          resizeMode='cover'
           style={styles.bgImage}
         >
           <View style={styles.main}>
@@ -56,7 +56,7 @@ export default Index = () => {
               <Text style={styles.subtitle}>
                 Este puede utilizarse sólo en un dispositivo.
               </Text>
-              <TextInput style={styles.input} placeholder="Código"></TextInput>
+              <TextInput style={styles.input} placeholder='Código'></TextInput>
               <Pressable
                 style={styles.submitBtn}
                 onPress={() => {
