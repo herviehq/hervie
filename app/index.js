@@ -52,11 +52,21 @@ export default Index = () => {
               ></Image>
             </View>
             <View style={styles.form}>
-              <Text style={styles.title}>Ingresá el código de prueba</Text>
-              <Text style={styles.subtitle}>
-                Este puede utilizarse sólo en un dispositivo.
+              <Text style={styles.title}>
+                Ingresá tu email{'\n'}y el código de prueba.
               </Text>
-              <TextInput style={styles.input} placeholder='Código'></TextInput>
+              <Text style={styles.subtitle}>
+                Sólo podrás usarlo en un dispositivo.
+              </Text>
+              <TextInput
+                style={styles.input}
+                placeholder='Email'
+                inputMode='email'
+              ></TextInput>
+              <TextInput
+                style={styles.input}
+                placeholder='Código de prueba'
+              ></TextInput>
               <Pressable
                 style={styles.submitBtn}
                 onPress={() => {
@@ -110,17 +120,19 @@ const styles = StyleSheet.create({
     width: '100%',
     alignItems: 'center',
     paddingHorizontal: 20,
-    marginVertical: 32,
+    marginVertical: 20,
   },
   title: {
     fontFamily: 'Inter_400Regular',
     fontSize: 18,
     marginBottom: 4,
+    textAlign: 'center',
   },
   subtitle: {
     fontFamily: 'Inter_300Light',
     fontSize: 14,
     marginBottom: 20,
+    textAlign: 'center',
   },
   input: {
     width: '100%',
