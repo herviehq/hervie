@@ -17,13 +17,28 @@ import {
   Pressable,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
+import { useState } from 'react';
+import { login } from '../data/user';
 
 export default Index = () => {
-  const { userData } = useUser();
+  const { userData, setIsLogged } = useUser();
+  const [email, setEmail] = useState('');
+  const [pass, setPass] = useState('');
+  const [loginError, setLoginError] = useState(false);
 
   if (userData.isLogged) {
     router.replace('/home');
   }
+
+  const handleLogin = () => {
+    const loginSuccess = login(email, pass);
+    if (loginSuccess) {
+      console.log('Login ok!');
+      // router.replace('/home');
+    } else {
+      setLoginError(true);
+    }
+  };
 
   let [fontsLoaded, fontError] = useFonts({
     Inter_300Light,
@@ -37,11 +52,11 @@ export default Index = () => {
 
   return (
     <>
-      <StatusBar style='dark' translucent={true} hidden={false} />
+      <StatusBar style="dark" translucent={true} hidden={false} />
       <View style={styles.container}>
         <ImageBackground
           source={require('../assets/wall-green.png')}
-          resizeMode='cover'
+          resizeMode="cover"
           style={styles.bgImage}
         >
           <View style={styles.main}>
@@ -60,23 +75,29 @@ export default Index = () => {
               </Text>
               <TextInput
                 style={styles.input}
-                placeholder='Email'
-                inputMode='email'
+                placeholder="Email"
+                inputMode="email"
+                onChangeText={(newEmail) => setEmail(newEmail)}
               ></TextInput>
               <TextInput
                 style={styles.input}
-                placeholder='Código de prueba'
+                placeholder="Código de prueba"
+                onChangeText={(newPass) => setPass(newPass)}
               ></TextInput>
-              <Pressable
-                style={styles.submitBtn}
-                onPress={() => {
-                  router.replace('/home');
-                }}
-              >
+              <Pressable style={styles.submitBtn} onPress={handleLogin}>
                 <Text style={styles.submitText}>Ingresar</Text>
               </Pressable>
             </View>
           </View>
+
+          {loginError && (
+            <View style={styles.errorPopUp}>
+              <Text style={styles.errorTitle}>Ocurrió un error.</Text>
+              <Text style={styles.errorSubtitle}>
+                Verificá los datos ingresados e intentá nuevamente.
+              </Text>
+            </View>
+          )}
         </ImageBackground>
       </View>
     </>
@@ -155,5 +176,29 @@ const styles = StyleSheet.create({
   submitText: {
     fontFamily: 'Inter_400Regular',
     fontSize: 16,
+  },
+  errorPopUp: {
+    position: 'absolute',
+    bottom: 20,
+    width: '80%',
+    backgroundColor: '#1e1e1e',
+    padding: 10,
+    borderRadius: 10,
+    borderColor: '#ffffff',
+    borderWidth: 1,
+  },
+  errorTitle: {
+    fontFamily: 'Inter_400Regular',
+    fontSize: 18,
+    color: '#ffffff',
+    marginBottom: 4,
+    textAlign: 'center',
+  },
+  errorSubtitle: {
+    fontFamily: 'Inter_300Light',
+    fontSize: 14,
+    color: '#ffffff',
+    marginBottom: 4,
+    textAlign: 'center',
   },
 });
