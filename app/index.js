@@ -20,13 +20,13 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { login } from '../data/user';
 import DevTools from '../components/devTools';
+import { IS_DEVELOPMENT } from '@env';
 
 export default Index = () => {
   const { userData, setIsLogged } = useUser();
   const [email, setEmail] = useState('');
   const [pass, setPass] = useState('');
   const [loginError, setLoginError] = useState(false);
-  const IS_DEVELOPMENT = true;
 
   useEffect(() => {
     if (userData.isLogged) {
@@ -56,11 +56,11 @@ export default Index = () => {
 
   return (
     <>
-      <StatusBar style="dark" translucent={true} hidden={false} />
+      <StatusBar style='dark' translucent={true} hidden={false} />
       <View style={styles.container}>
         <ImageBackground
           source={require('../assets/wall-green.png')}
-          resizeMode="cover"
+          resizeMode='cover'
           style={styles.bgImage}
         >
           <View style={styles.main}>
@@ -79,13 +79,13 @@ export default Index = () => {
               </Text>
               <TextInput
                 style={styles.input}
-                placeholder="Email"
-                inputMode="email"
+                placeholder='Email'
+                inputMode='email'
                 onChangeText={(newEmail) => setEmail(newEmail)}
               ></TextInput>
               <TextInput
                 style={styles.input}
-                placeholder="Código de prueba"
+                placeholder='Código de prueba'
                 onChangeText={(newPass) => setPass(newPass)}
               ></TextInput>
               <Pressable style={styles.submitBtn} onPress={handleLogin}>
@@ -104,7 +104,7 @@ export default Index = () => {
           )}
         </ImageBackground>
 
-        {IS_DEVELOPMENT && <DevTools></DevTools>}
+        {IS_DEVELOPMENT == 1 && <DevTools></DevTools>}
       </View>
     </>
   );

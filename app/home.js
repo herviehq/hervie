@@ -9,11 +9,11 @@ import {
 import ProductBottomSheet from '../components/productBottomSheet';
 import HervieCamera from '../components/hervieCamera';
 import DevTools from '../components/devTools';
+import { IS_DEVELOPMENT } from '@env';
 
 export default function Home() {
   const [camera, setCamera] = useState(null);
   const [scannedCode, setScannedCode] = useState(null);
-  const IS_DEVELOPMENT = true;
 
   const onBarCodeRead = (e) => {
     setScannedCode(e.data);
@@ -52,7 +52,7 @@ export default function Home() {
         setCamera={setCamera}
       ></HervieCamera>
 
-      {IS_DEVELOPMENT && <DevTools></DevTools>}
+      {IS_DEVELOPMENT == 1 && <DevTools></DevTools>}
 
       {scannedCode && (
         <ProductBottomSheet
