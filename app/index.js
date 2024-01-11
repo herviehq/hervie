@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { Redirect } from 'expo-router';
 import { useUser } from '../hooks/useUser';
 import {
   useFonts,
@@ -28,17 +28,10 @@ export default Index = () => {
   const [pass, setPass] = useState('');
   const [loginError, setLoginError] = useState(false);
 
-  useEffect(() => {
-    if (userData.isLogged) {
-      router.replace('/home');
-    }
-  }, []);
-
   const handleLogin = () => {
     const loginSuccess = login(email, pass);
     if (loginSuccess) {
       setIsLogged(true);
-      router.replace('/home');
     } else {
       setLoginError(true);
     }
@@ -106,6 +99,11 @@ export default Index = () => {
 
         {IS_DEVELOPMENT == 1 && <DevTools></DevTools>}
       </View>
+
+      {userData.isLogged && userData.firstTime && (
+        <Redirect href='/getStarted' />
+      )}
+      {userData.isLogged && !userData.firstTime && <Redirect href='/home' />}
     </>
   );
 };
