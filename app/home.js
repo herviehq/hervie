@@ -8,10 +8,12 @@ import {
 } from '@expo-google-fonts/inter';
 import ProductBottomSheet from '../components/productBottomSheet';
 import HervieCamera from '../components/hervieCamera';
+import DevTools from '../components/devTools';
 
 export default function Home() {
   const [camera, setCamera] = useState(null);
   const [scannedCode, setScannedCode] = useState(null);
+  const IS_DEVELOPMENT = true;
 
   const onBarCodeRead = (e) => {
     setScannedCode(e.data);
@@ -49,6 +51,8 @@ export default function Home() {
         onBarCodeScanned={onBarCodeRead}
         setCamera={setCamera}
       ></HervieCamera>
+
+      {IS_DEVELOPMENT && <DevTools></DevTools>}
 
       {scannedCode && (
         <ProductBottomSheet

@@ -17,24 +17,28 @@ import {
   Pressable,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { login } from '../data/user';
+import DevTools from '../components/devTools';
 
 export default Index = () => {
   const { userData, setIsLogged } = useUser();
   const [email, setEmail] = useState('');
   const [pass, setPass] = useState('');
   const [loginError, setLoginError] = useState(false);
+  const IS_DEVELOPMENT = true;
 
-  if (userData.isLogged) {
-    router.replace('/home');
-  }
+  useEffect(() => {
+    if (userData.isLogged) {
+      router.replace('/home');
+    }
+  }, []);
 
   const handleLogin = () => {
     const loginSuccess = login(email, pass);
     if (loginSuccess) {
-      console.log('Login ok!');
-      // router.replace('/home');
+      setIsLogged(true);
+      router.replace('/home');
     } else {
       setLoginError(true);
     }
@@ -99,6 +103,8 @@ export default Index = () => {
             </View>
           )}
         </ImageBackground>
+
+        {IS_DEVELOPMENT && <DevTools></DevTools>}
       </View>
     </>
   );
