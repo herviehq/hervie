@@ -74,14 +74,12 @@ const styles = StyleSheet.create({
   },
   titles: {
     position: 'absolute',
-    // top: 20,
     paddingTop: 20,
     paddingBottom: 20,
     zIndex: 0,
     alignItems: 'center',
     justifyContent: 'center',
     width: '100%',
-    // borderRadius: 20,
     backgroundColor: '#fff',
   },
   title: {

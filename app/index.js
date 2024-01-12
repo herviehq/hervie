@@ -17,7 +17,7 @@ import {
   Pressable,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { login } from '../data/user';
 import DevTools from '../components/devTools';
 import { IS_DEVELOPMENT } from '@env';
