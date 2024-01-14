@@ -23,12 +23,6 @@
       },
       "package": "com.hervie.app"
     },
-    "androidStatusBar": {
-      "backgroundColor": "#ffffff",
-      "barStyle": "dark-content",
-      "translucent": true,
-      "hidden": false
-    },
     "web": {
       "favicon": "./assets/favicon.png"
     },
