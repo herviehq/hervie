@@ -32,58 +32,56 @@ export default Index = () => {
 
   return (
     <>
-      <StatusBar style='dark' translucent={false} hidden={false} />
-      <View style={styles.container}>
-        <ImageBackground
-          source={require('../assets/wall-green.png')}
-          resizeMode='cover'
-          style={styles.bgImage}
-        >
-          <View style={styles.main}>
-            <View style={styles.header}>
-              <Image
-                source={require('../assets/imagotipo.png')}
-                style={styles.logo}
-              ></Image>
-            </View>
-            <View style={styles.form}>
-              <Text style={styles.title}>
-                Ingresá tu email{'\n'}y el código de prueba.
-              </Text>
-              <Text style={styles.subtitle}>
-                Sólo podrás usarlo en un dispositivo.
-              </Text>
-              <TextInput
-                style={styles.input}
-                placeholder='Email'
-                inputMode='email'
-                onChangeText={(newEmail) => setEmail(newEmail)}
-              ></TextInput>
-              <TextInput
-                style={styles.input}
-                placeholder='Código de prueba'
-                onChangeText={(newPass) => setPass(newPass)}
-              ></TextInput>
-              <MainButton
-                style={styles.submitBtn}
-                onPress={handleLogin}
-                value='Ingresar'
-              />
-            </View>
+      <StatusBar style='dark' translucent={true} hidden={false} />
+      <ImageBackground
+        source={require('../assets/wall-green.png')}
+        resizeMode='cover'
+        style={styles.bgImage}
+      >
+        <View style={styles.main}>
+          <View style={styles.header}>
+            <Image
+              source={require('../assets/imagotipo.png')}
+              style={styles.logo}
+            ></Image>
           </View>
+          <View style={styles.form}>
+            <Text style={styles.title}>
+              Ingresá tu email{'\n'}y el código de prueba.
+            </Text>
+            <Text style={styles.subtitle}>
+              Sólo podrás usarlo en un dispositivo.
+            </Text>
+            <TextInput
+              style={styles.input}
+              placeholder='Email'
+              inputMode='email'
+              onChangeText={(newEmail) => setEmail(newEmail)}
+            ></TextInput>
+            <TextInput
+              style={styles.input}
+              placeholder='Código de prueba'
+              onChangeText={(newPass) => setPass(newPass)}
+            ></TextInput>
+            <MainButton
+              style={styles.submitBtn}
+              onPress={handleLogin}
+              value='Ingresar'
+            />
+          </View>
+        </View>
 
-          {loginError && (
-            <View style={styles.errorPopUp}>
-              <Text style={styles.errorTitle}>Ocurrió un error.</Text>
-              <Text style={styles.errorSubtitle}>
-                Verificá los datos ingresados e intentá nuevamente.
-              </Text>
-            </View>
-          )}
-        </ImageBackground>
+        {loginError && (
+          <View style={styles.errorPopUp}>
+            <Text style={styles.errorTitle}>Ocurrió un error.</Text>
+            <Text style={styles.errorSubtitle}>
+              Verificá los datos ingresados e intentá nuevamente.
+            </Text>
+          </View>
+        )}
+      </ImageBackground>
 
-        {IS_DEVELOPMENT == 1 && <DevTools></DevTools>}
-      </View>
+      {IS_DEVELOPMENT == 1 && <DevTools></DevTools>}
 
       {userData.isLogged && userData.firstTime && (
         <Redirect href='/getStarted' />
@@ -94,14 +92,7 @@ export default Index = () => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'flex-start',
-  },
   bgImage: {
-    width: Dimensions.get('window').width,
-    height: Dimensions.get('window').height,
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',

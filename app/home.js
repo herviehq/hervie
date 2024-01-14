@@ -3,6 +3,7 @@ import { StyleSheet, Text, View, Image } from 'react-native';
 import ProductBottomSheet from '../components/home/productBottomSheet';
 import HervieCamera from '../components/home/hervieCamera';
 import { StatusBar } from 'expo-status-bar';
+import Constants from 'expo-constants';
 import DevTools from '../components/devTools';
 import { IS_DEVELOPMENT } from '@env';
 
@@ -56,7 +57,6 @@ export default function Home() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#222227',
     alignItems: 'center',
     justifyContent: 'flex-start',
   },

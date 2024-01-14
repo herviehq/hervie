@@ -2,6 +2,7 @@ import { View, Text, Image, StyleSheet } from 'react-native';
 import { TextInput, MainButton, SwitchOption } from '../components/ui-elements';
 import DevTools from '../components/devTools';
 import { StatusBar } from 'expo-status-bar';
+import Constants from 'expo-constants';
 import { IS_DEVELOPMENT } from '@env';
 import { useState } from 'react';
 import { router } from 'expo-router';
@@ -34,7 +35,7 @@ export default GetStarted = () => {
 
   return (
     <>
-      <StatusBar style='dark' translucent={false} hidden={false} />
+      <StatusBar style='dark' translucent={true} hidden={false} />
       <View style={styles.container}>
         <View style={styles.header}>
           <Image
@@ -129,6 +130,7 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'flex-start',
+    paddingTop: Constants.statusBarHeight,
   },
   header: {
     paddingTop: 20,
