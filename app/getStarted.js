@@ -1,12 +1,7 @@
 import { View, Text, Image, StyleSheet, Pressable } from 'react-native';
 import { TextInput, MainButton } from '../components/ui-elements';
-import {
-  useFonts,
-  Inter_300Light,
-  Inter_400Regular,
-  Inter_700Bold,
-} from '@expo-google-fonts/inter';
 import DevTools from '../components/devTools';
+import { StatusBar } from 'expo-status-bar';
 import { IS_DEVELOPMENT } from '@env';
 import { useState } from 'react';
 import { router } from 'expo-router';
@@ -21,16 +16,6 @@ export default GetStarted = () => {
   const [name, setName] = useState('');
   const [selectedOption, setSelectedOption] = useState(1);
 
-  let [fontsLoaded, fontError] = useFonts({
-    Inter_300Light,
-    Inter_400Regular,
-    Inter_700Bold,
-  });
-
-  if (!fontsLoaded && !fontError) {
-    return null;
-  }
-
   const handleSubmitName = () => {
     setCurrentStage(configStage.SETTING_PREFS);
   };
@@ -41,6 +26,7 @@ export default GetStarted = () => {
 
   return (
     <>
+      <StatusBar style='dark' translucent={false} hidden={false} />
       <View style={styles.container}>
         <View style={styles.header}>
           <Image

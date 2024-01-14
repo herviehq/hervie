@@ -1,12 +1,6 @@
 import { Redirect } from 'expo-router';
 import { useUser } from '../hooks/useUser';
 import {
-  useFonts,
-  Inter_300Light,
-  Inter_400Regular,
-  Inter_700Bold,
-} from '@expo-google-fonts/inter';
-import {
   Dimensions,
   View,
   Text,
@@ -36,19 +30,9 @@ export default Index = () => {
     }
   };
 
-  let [fontsLoaded, fontError] = useFonts({
-    Inter_300Light,
-    Inter_400Regular,
-    Inter_700Bold,
-  });
-
-  if (!fontsLoaded && !fontError) {
-    return null;
-  }
-
   return (
     <>
-      <StatusBar style='dark' translucent={true} hidden={false} />
+      <StatusBar style='dark' translucent={false} hidden={false} />
       <View style={styles.container}>
         <ImageBackground
           source={require('../assets/wall-green.png')}
