@@ -1,5 +1,5 @@
-import { View, Text, Image, StyleSheet, Pressable } from 'react-native';
-import { TextInput, MainButton } from '../components/ui-elements';
+import { View, Text, Image, StyleSheet } from 'react-native';
+import { TextInput, MainButton, SwitchOption } from '../components/ui-elements';
 import DevTools from '../components/devTools';
 import { StatusBar } from 'expo-status-bar';
 import { IS_DEVELOPMENT } from '@env';
@@ -12,9 +12,17 @@ export default GetStarted = () => {
     SETTING_PREFS: 2,
   };
 
+  const options = {
+    OLV: 1,
+    LAV: 2,
+    OVV: 3,
+    VEG: 4,
+    CST: 5,
+  };
+
   const [currentStage, setCurrentStage] = useState(configStage.SETTING_NAME);
   const [name, setName] = useState('');
-  const [selectedOption, setSelectedOption] = useState(1);
+  const [selectedOption, setSelectedOption] = useState(0);
 
   const handleSubmitName = () => {
     setCurrentStage(configStage.SETTING_PREFS);
@@ -60,81 +68,48 @@ export default GetStarted = () => {
             <Text style={styles.subtitle}>
               ¿Qué tipo de dieta seguís? Seleccioná una opción.
             </Text>
-            <Pressable
-              style={[
-                styles.option,
-                selectedOption === 1 && styles.selectedOption,
-              ]}
+            <SwitchOption
               onPress={() => {
-                setSelectedOption(1);
+                setSelectedOption(options.OLV);
               }}
-            >
-              <Text style={styles.optionTitle}>Ovo-lacto-vegetariana</Text>
-              <Text style={styles.optionDescription}>
-                Incluye huevos y productos lácteos, pero excluye carne, aves,
-                pescado y mariscos.
-              </Text>
-            </Pressable>
-            <Pressable
-              style={[
-                styles.option,
-                selectedOption === 2 && styles.selectedOption,
-              ]}
+              title='Ovo-lacto-vegetariana'
+              description='Incluye huevos y productos lácteos, pero excluye carne, aves,
+              pescado y mariscos.'
+              selected={selectedOption === options.OLV}
+            />
+            <SwitchOption
               onPress={() => {
-                setSelectedOption(2);
+                setSelectedOption(options.LAV);
               }}
-            >
-              <Text style={styles.optionTitle}>Lacto-vegetariana</Text>
-              <Text style={styles.optionDescription}>
-                Incluye productos lácteos y excluye huevos, carne, aves, pescado
-                y mariscos.
-              </Text>
-            </Pressable>
-            <Pressable
-              style={[
-                styles.option,
-                selectedOption === 3 && styles.selectedOption,
-              ]}
+              title='Lacto-vegetariana'
+              description='Incluye productos lácteos y excluye huevos, carne, aves, pescado
+              y mariscos.'
+              selected={selectedOption === options.LAV}
+            />
+            <SwitchOption
               onPress={() => {
-                setSelectedOption(3);
+                setSelectedOption(options.OVV);
               }}
-            >
-              <Text style={styles.optionTitle}>Ovo-vegetariana</Text>
-              <Text style={styles.optionDescription}>
-                Incluye huevos, pero excluye lácteos, carne, aves, pescado y
-                mariscos.
-              </Text>
-            </Pressable>
-            <Pressable
-              style={[
-                styles.option,
-                selectedOption === 4 && styles.selectedOption,
-              ]}
+              title='Ovo-vegetariana'
+              description='Incluye huevos, pero excluye lácteos, carne, aves, pescado y
+              mariscos.'
+              selected={selectedOption === options.OVV}
+            />
+            <SwitchOption
               onPress={() => {
-                setSelectedOption(4);
+                setSelectedOption(options.VEG);
               }}
-            >
-              <Text style={styles.optionTitle}>Vegana</Text>
-              <Text style={styles.optionDescription}>
-                Excluye todos los productos de origen animal. Se basa únicamente
-                en alimentos de origen vegetal.
-              </Text>
-            </Pressable>
-            <Pressable
-              style={[styles.option, styles.disabledOption]}
+              title='Vegana'
+              description='Excluye todos los productos de origen animal. Se basa únicamente
+              en alimentos de origen vegetal.'
+              selected={selectedOption === options.VEG}
+            />
+            <SwitchOption
               disabled={true}
-              onPress={() => {
-                setSelectedOption(5);
-              }}
-            >
-              <Text style={styles.optionTitle}>
-                Personalizada (Próximamente)
-              </Text>
-              <Text style={styles.optionDescription}>
-                Permite agregar o quitar cada una de las opciones según tus
-                preferencias.
-              </Text>
-            </Pressable>
+              title='Personalizada (Próximamente)'
+              description='Permite agregar o quitar cada una de las opciones según tus
+              preferencias.'
+            />
 
             <MainButton
               style={styles.submitBtn}
@@ -184,32 +159,5 @@ const styles = StyleSheet.create({
     fontFamily: 'Inter_400Regular',
     fontSize: 16,
     marginBottom: 10,
-  },
-  option: {
-    width: '100%',
-    alignItems: 'center',
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-    marginVertical: 6,
-    borderWidth: 1,
-    borderColor: '#d9d9d9',
-    borderRadius: 10,
-  },
-  selectedOption: {
-    backgroundColor: '#60e7b2',
-    borderColor: '#60e7b2',
-  },
-  disabledOption: {
-    backgroundColor: '#d9d9d9',
-  },
-  optionTitle: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 14,
-    marginBottom: 8,
-  },
-  optionDescription: {
-    fontFamily: 'Inter_400Regular',
-    fontSize: 14,
-    textAlign: 'center',
   },
 });
