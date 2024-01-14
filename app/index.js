@@ -13,9 +13,8 @@ import {
   StyleSheet,
   Image,
   ImageBackground,
-  TextInput,
-  Pressable,
 } from 'react-native';
+import { TextInput, MainButton } from '../components/ui-elements';
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { login } from '../data/user';
@@ -81,9 +80,11 @@ export default Index = () => {
                 placeholder='Código de prueba'
                 onChangeText={(newPass) => setPass(newPass)}
               ></TextInput>
-              <Pressable style={styles.submitBtn} onPress={handleLogin}>
-                <Text style={styles.submitText}>Ingresar</Text>
-              </Pressable>
+              <MainButton
+                style={styles.submitBtn}
+                onPress={handleLogin}
+                value='Ingresar'
+              />
             </View>
           </View>
 
@@ -158,28 +159,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     marginBottom: 20,
     textAlign: 'center',
-  },
-  input: {
-    width: '100%',
-    fontFamily: 'Inter_400Regular',
-    fontSize: 18,
-    padding: 5,
-    borderBottomWidth: 1,
-    borderBottomColor: '#d9d9d9',
-    marginBottom: 20,
-  },
-  submitBtn: {
-    backgroundColor: '#60e7b2',
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-    borderRadius: 10,
-    borderWidth: 2,
-    borderColor: '#ffffff',
-    elevation: 2,
-  },
-  submitText: {
-    fontFamily: 'Inter_400Regular',
-    fontSize: 16,
   },
   errorPopUp: {
     position: 'absolute',

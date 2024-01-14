@@ -1,11 +1,5 @@
-import {
-  View,
-  Text,
-  Image,
-  StyleSheet,
-  Pressable,
-  TextInput,
-} from 'react-native';
+import { View, Text, Image, StyleSheet, Pressable } from 'react-native';
+import { TextInput, MainButton } from '../components/ui-elements';
 import {
   useFonts,
   Inter_300Light,
@@ -65,9 +59,11 @@ export default GetStarted = () => {
               onChangeText={(newName) => setName(newName)}
             ></TextInput>
 
-            <Pressable style={styles.submitBtn} onPress={handleSubmitName}>
-              <Text style={styles.submitText}>Continuar</Text>
-            </Pressable>
+            <MainButton
+              style={styles.submitBtn}
+              onPress={handleSubmitName}
+              value='Continuar'
+            />
           </View>
         )}
 
@@ -154,9 +150,11 @@ export default GetStarted = () => {
               </Text>
             </Pressable>
 
-            <Pressable style={styles.submitBtn} onPress={handleSubmitPrefs}>
-              <Text style={styles.submitText}>Continuar</Text>
-            </Pressable>
+            <MainButton
+              style={styles.submitBtn}
+              onPress={handleSubmitPrefs}
+              value='Continuar'
+            />
           </View>
         )}
       </View>
@@ -201,15 +199,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     marginBottom: 10,
   },
-  input: {
-    width: '100%',
-    fontFamily: 'Inter_400Regular',
-    fontSize: 18,
-    padding: 5,
-    borderBottomWidth: 1,
-    borderBottomColor: '#d9d9d9',
-    marginBottom: 20,
-  },
   option: {
     width: '100%',
     alignItems: 'center',
@@ -236,19 +225,5 @@ const styles = StyleSheet.create({
     fontFamily: 'Inter_400Regular',
     fontSize: 14,
     textAlign: 'center',
-  },
-  submitBtn: {
-    backgroundColor: '#60e7b2',
-    marginTop: 10,
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-    borderRadius: 10,
-    borderWidth: 2,
-    borderColor: '#ffffff',
-    elevation: 2,
-  },
-  submitText: {
-    fontFamily: 'Inter_400Regular',
-    fontSize: 16,
   },
 });
