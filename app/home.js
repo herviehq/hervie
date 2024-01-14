@@ -6,8 +6,8 @@ import {
   Inter_400Regular,
   Inter_700Bold,
 } from '@expo-google-fonts/inter';
-import ProductBottomSheet from '../components/productBottomSheet';
-import HervieCamera from '../components/hervieCamera';
+import ProductBottomSheet from '../components/home/productBottomSheet';
+import HervieCamera from '../components/home/hervieCamera';
 import DevTools from '../components/devTools';
 import { IS_DEVELOPMENT } from '@env';
 
