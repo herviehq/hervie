@@ -1,18 +1,8 @@
-import {
-  View,
-  Text,
-  Image,
-  StyleSheet,
-  Pressable,
-  TextInput,
-} from 'react-native';
-import {
-  useFonts,
-  Inter_300Light,
-  Inter_400Regular,
-  Inter_700Bold,
-} from '@expo-google-fonts/inter';
+import { View, Text, Image, StyleSheet } from 'react-native';
+import { TextInput, MainButton, SwitchOption } from '../components/ui-elements';
 import DevTools from '../components/devTools';
+import { StatusBar } from 'expo-status-bar';
+import Constants from 'expo-constants';
 import { IS_DEVELOPMENT } from '@env';
 import { useState } from 'react';
 import { router } from 'expo-router';
@@ -23,19 +13,17 @@ export default GetStarted = () => {
     SETTING_PREFS: 2,
   };
 
+  const options = {
+    OLV: 1,
+    LAV: 2,
+    OVV: 3,
+    VEG: 4,
+    CST: 5,
+  };
+
   const [currentStage, setCurrentStage] = useState(configStage.SETTING_NAME);
   const [name, setName] = useState('');
-  const [selectedOption, setSelectedOption] = useState(1);
-
-  let [fontsLoaded, fontError] = useFonts({
-    Inter_300Light,
-    Inter_400Regular,
-    Inter_700Bold,
-  });
-
-  if (!fontsLoaded && !fontError) {
-    return null;
-  }
+  const [selectedOption, setSelectedOption] = useState(0);
 
   const handleSubmitName = () => {
     setCurrentStage(configStage.SETTING_PREFS);
@@ -47,6 +35,7 @@ export default GetStarted = () => {
 
   return (
     <>
+      <StatusBar style='dark' translucent={true} hidden={false} />
       <View style={styles.container}>
         <View style={styles.header}>
           <Image
@@ -65,9 +54,11 @@ export default GetStarted = () => {
               onChangeText={(newName) => setName(newName)}
             ></TextInput>
 
-            <Pressable style={styles.submitBtn} onPress={handleSubmitName}>
-              <Text style={styles.submitText}>Continuar</Text>
-            </Pressable>
+            <MainButton
+              style={styles.submitBtn}
+              onPress={handleSubmitName}
+              value='Continuar'
+            />
           </View>
         )}
 
@@ -78,85 +69,54 @@ export default GetStarted = () => {
             <Text style={styles.subtitle}>
               ¿Qué tipo de dieta seguís? Seleccioná una opción.
             </Text>
-            <Pressable
-              style={[
-                styles.option,
-                selectedOption === 1 && styles.selectedOption,
-              ]}
+            <SwitchOption
               onPress={() => {
-                setSelectedOption(1);
+                setSelectedOption(options.OLV);
               }}
-            >
-              <Text style={styles.optionTitle}>Ovo-lacto-vegetariana</Text>
-              <Text style={styles.optionDescription}>
-                Incluye huevos y productos lácteos, pero excluye carne, aves,
-                pescado y mariscos.
-              </Text>
-            </Pressable>
-            <Pressable
-              style={[
-                styles.option,
-                selectedOption === 2 && styles.selectedOption,
-              ]}
+              title='Ovo-lacto-vegetariana'
+              description='Incluye huevos y productos lácteos, pero excluye carne, aves,
+              pescado y mariscos.'
+              selected={selectedOption === options.OLV}
+            />
+            <SwitchOption
               onPress={() => {
-                setSelectedOption(2);
+                setSelectedOption(options.LAV);
               }}
-            >
-              <Text style={styles.optionTitle}>Lacto-vegetariana</Text>
-              <Text style={styles.optionDescription}>
-                Incluye productos lácteos y excluye huevos, carne, aves, pescado
-                y mariscos.
-              </Text>
-            </Pressable>
-            <Pressable
-              style={[
-                styles.option,
-                selectedOption === 3 && styles.selectedOption,
-              ]}
+              title='Lacto-vegetariana'
+              description='Incluye productos lácteos y excluye huevos, carne, aves, pescado
+              y mariscos.'
+              selected={selectedOption === options.LAV}
+            />
+            <SwitchOption
               onPress={() => {
-                setSelectedOption(3);
+                setSelectedOption(options.OVV);
               }}
-            >
-              <Text style={styles.optionTitle}>Ovo-vegetariana</Text>
-              <Text style={styles.optionDescription}>
-                Incluye huevos, pero excluye lácteos, carne, aves, pescado y
-                mariscos.
-              </Text>
-            </Pressable>
-            <Pressable
-              style={[
-                styles.option,
-                selectedOption === 4 && styles.selectedOption,
-              ]}
+              title='Ovo-vegetariana'
+              description='Incluye huevos, pero excluye lácteos, carne, aves, pescado y
+              mariscos.'
+              selected={selectedOption === options.OVV}
+            />
+            <SwitchOption
               onPress={() => {
-                setSelectedOption(4);
+                setSelectedOption(options.VEG);
               }}
-            >
-              <Text style={styles.optionTitle}>Vegana</Text>
-              <Text style={styles.optionDescription}>
-                Excluye todos los productos de origen animal. Se basa únicamente
-                en alimentos de origen vegetal.
-              </Text>
-            </Pressable>
-            <Pressable
-              style={[styles.option, styles.disabledOption]}
+              title='Vegana'
+              description='Excluye todos los productos de origen animal. Se basa únicamente
+              en alimentos de origen vegetal.'
+              selected={selectedOption === options.VEG}
+            />
+            <SwitchOption
               disabled={true}
-              onPress={() => {
-                setSelectedOption(5);
-              }}
-            >
-              <Text style={styles.optionTitle}>
-                Personalizada (Próximamente)
-              </Text>
-              <Text style={styles.optionDescription}>
-                Permite agregar o quitar cada una de las opciones según tus
-                preferencias.
-              </Text>
-            </Pressable>
+              title='Personalizada (Próximamente)'
+              description='Permite agregar o quitar cada una de las opciones según tus
+              preferencias.'
+            />
 
-            <Pressable style={styles.submitBtn} onPress={handleSubmitPrefs}>
-              <Text style={styles.submitText}>Continuar</Text>
-            </Pressable>
+            <MainButton
+              style={styles.submitBtn}
+              onPress={handleSubmitPrefs}
+              value='Continuar'
+            />
           </View>
         )}
       </View>
@@ -170,6 +130,7 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'flex-start',
+    paddingTop: Constants.statusBarHeight,
   },
   header: {
     paddingTop: 20,
@@ -200,55 +161,5 @@ const styles = StyleSheet.create({
     fontFamily: 'Inter_400Regular',
     fontSize: 16,
     marginBottom: 10,
-  },
-  input: {
-    width: '100%',
-    fontFamily: 'Inter_400Regular',
-    fontSize: 18,
-    padding: 5,
-    borderBottomWidth: 1,
-    borderBottomColor: '#d9d9d9',
-    marginBottom: 20,
-  },
-  option: {
-    width: '100%',
-    alignItems: 'center',
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-    marginVertical: 6,
-    borderWidth: 1,
-    borderColor: '#d9d9d9',
-    borderRadius: 10,
-  },
-  selectedOption: {
-    backgroundColor: '#60e7b2',
-    borderColor: '#60e7b2',
-  },
-  disabledOption: {
-    backgroundColor: '#d9d9d9',
-  },
-  optionTitle: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 14,
-    marginBottom: 8,
-  },
-  optionDescription: {
-    fontFamily: 'Inter_400Regular',
-    fontSize: 14,
-    textAlign: 'center',
-  },
-  submitBtn: {
-    backgroundColor: '#60e7b2',
-    marginTop: 10,
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-    borderRadius: 10,
-    borderWidth: 2,
-    borderColor: '#ffffff',
-    elevation: 2,
-  },
-  submitText: {
-    fontFamily: 'Inter_400Regular',
-    fontSize: 16,
   },
 });

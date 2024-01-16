@@ -1,6 +1,6 @@
 import { Camera, CameraType } from 'expo-camera';
 import { View, Image, StyleSheet, useWindowDimensions } from 'react-native';
-import { useCameraPermission } from '../hooks/useCameraPermission';
+import { useCameraPermission } from '../../hooks/useCameraPermission';
 
 export default HervieCamera = ({ onBarCodeScanned, setCamera }) => {
   const { hasCameraPermission } = useCameraPermission();
@@ -21,7 +21,7 @@ export default HervieCamera = ({ onBarCodeScanned, setCamera }) => {
           zIndex: -1,
           opacity: 0.3,
         }}
-        source={require('../assets/camera-stage.png')}
+        source={require('../../assets/camera-stage.png')}
       />
       <Camera
         ref={(ref) => setCamera(ref)}
