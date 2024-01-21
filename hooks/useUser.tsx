@@ -10,7 +10,11 @@ export const useUser = () => {
     (async () => {
       try {
         const value = await AsyncStorage.getItem('user');
-        setUserData(JSON.parse(value) || initialValue);
+        if (value) {
+          setUserData(JSON.parse(value));
+        } else {
+          setUserData(initialValue);
+        }
         setRetrievedFromStorage(true);
       } catch (error) {
         console.error('AsyncStorage getItem error:', error);
@@ -27,7 +31,7 @@ export const useUser = () => {
   //   }
   // };
 
-  const setIsLogged = async (value) => {
+  const setIsLogged = async (value: boolean) => {
     const newData = { ...userData, isLogged: value };
     try {
       await AsyncStorage.setItem('user', JSON.stringify(newData));
@@ -37,7 +41,7 @@ export const useUser = () => {
     }
   };
 
-  const setFirstTime = async (value) => {
+  const setFirstTime = async (value: boolean) => {
     const newData = { ...userData, firstTime: value };
     try {
       await AsyncStorage.setItem('user', JSON.stringify(newData));

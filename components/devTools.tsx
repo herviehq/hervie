@@ -2,7 +2,7 @@ import { View, Text, Button, StyleSheet } from 'react-native';
 import { useUser } from '../hooks/useUser';
 import { router } from 'expo-router';
 
-export default DevTools = () => {
+const DevTools = () => {
   const { userData, setIsLogged, setFirstTime } = useUser();
   const handleLogin = () => {
     setIsLogged(false);
@@ -72,3 +72,5 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
 });
+
+export default DevTools;
