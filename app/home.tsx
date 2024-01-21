@@ -3,22 +3,24 @@ import { StyleSheet, Text, View, Image } from 'react-native';
 import ProductBottomSheet from '../components/home/productBottomSheet';
 import HervieCamera from '../components/home/hervieCamera';
 import { StatusBar } from 'expo-status-bar';
-import Constants from 'expo-constants';
 import DevTools from '../components/devTools';
 import { IS_DEVELOPMENT } from '@env';
+import { BarCodeScanningResult, Camera } from 'expo-camera';
 
-export default function Home() {
-  const [camera, setCamera] = useState(null);
-  const [scannedCode, setScannedCode] = useState(null);
+type BarCodeScan = (scanningResult: BarCodeScanningResult) => void;
 
-  const onBarCodeRead = (e) => {
+const Home = () => {
+  const [camera, setCamera] = useState<Camera | null>(null);
+  const [scannedCode, setScannedCode] = useState<string | null>(null);
+
+  const onBarCodeScanned: BarCodeScan = (e) => {
     setScannedCode(e.data);
-    camera.pausePreview();
+    camera && camera.pausePreview();
   };
 
   const onBottomSheetClosed = () => {
     setScannedCode(null);
-    camera.resumePreview();
+    camera && camera.resumePreview();
   };
 
   return (
@@ -34,17 +36,15 @@ export default function Home() {
             Acercá el código de barras del producto a la cámara del teléfono.
           </Text>
         </View>
-        <View style={styles.stage}></View>
         <HervieCamera
-          onBarCodeScanned={onBarCodeRead}
+          onBarCodeScanned={onBarCodeScanned}
           setCamera={setCamera}
         ></HervieCamera>
 
-        {IS_DEVELOPMENT == 1 && <DevTools></DevTools>}
+        {IS_DEVELOPMENT == '1' && <DevTools></DevTools>}
 
         {scannedCode && (
           <ProductBottomSheet
-            style={styles.bottomSheet}
             scannedCode={scannedCode}
             close={onBottomSheetClosed}
           ></ProductBottomSheet>
@@ -52,7 +52,7 @@ export default function Home() {
       </View>
     </>
   );
-}
+};
 
 const styles = StyleSheet.create({
   container: {
@@ -84,3 +84,5 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
 });
+
+export default Home;

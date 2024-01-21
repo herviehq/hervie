@@ -1,6 +1,17 @@
-import { TextInput as RNTextInput, StyleSheet } from 'react-native';
+import {
+  InputModeOptions,
+  TextInput as RNTextInput,
+  StyleSheet,
+} from 'react-native';
 
-export const TextInput = (props) => {
+type Props = {
+  style?: Object;
+  placeholder: string;
+  inputMode: InputModeOptions;
+  onChangeText: (text: string) => void;
+};
+
+export const TextInput = (props: Props) => {
   return (
     <RNTextInput
       style={[styles.input, props.style]}

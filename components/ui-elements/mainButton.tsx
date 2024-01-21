@@ -1,6 +1,18 @@
-import { Pressable, Text, StyleSheet } from 'react-native';
+import {
+  Pressable,
+  Text,
+  StyleSheet,
+  GestureResponderEvent,
+} from 'react-native';
 
-export const MainButton = (props) => {
+type Props = {
+  onPress: (event: GestureResponderEvent) => void;
+  style?: Object;
+  textStyle?: Object;
+  value: string;
+};
+
+export const MainButton = (props: Props) => {
   return (
     <Pressable style={[styles.submitBtn, props.style]} onPress={props.onPress}>
       <Text style={[styles.submitText, props.textStyle]}>{props.value}</Text>

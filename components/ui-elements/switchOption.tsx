@@ -1,8 +1,21 @@
-import { Text, Pressable, StyleSheet } from 'react-native';
-export const SwitchOption = (props) => {
+import {
+  Text,
+  Pressable,
+  StyleSheet,
+  GestureResponderEvent,
+} from 'react-native';
+
+type Props = {
+  selected?: boolean;
+  disabled?: boolean;
+  onPress?: (event: GestureResponderEvent) => void;
+  title: string;
+  description: string;
+};
+
+export const SwitchOption = (props: Props) => {
   return (
     <Pressable
-      id={props.id}
       style={[
         styles.option,
         props.selected && styles.selectedOption,

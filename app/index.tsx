@@ -15,7 +15,7 @@ import { login } from '../data/user';
 import DevTools from '../components/devTools';
 import { IS_DEVELOPMENT } from '@env';
 
-export default Index = () => {
+const Index = () => {
   const { userData, setIsLogged } = useUser();
   const [email, setEmail] = useState('');
   const [pass, setPass] = useState('');
@@ -53,21 +53,16 @@ export default Index = () => {
               Sólo podrás usarlo en un dispositivo.
             </Text>
             <TextInput
-              style={styles.input}
               placeholder='Email'
               inputMode='email'
               onChangeText={(newEmail) => setEmail(newEmail)}
             ></TextInput>
             <TextInput
-              style={styles.input}
+              inputMode='text'
               placeholder='Código de prueba'
               onChangeText={(newPass) => setPass(newPass)}
             ></TextInput>
-            <MainButton
-              style={styles.submitBtn}
-              onPress={handleLogin}
-              value='Ingresar'
-            />
+            <MainButton onPress={handleLogin} value='Ingresar' />
           </View>
         </View>
 
@@ -81,7 +76,7 @@ export default Index = () => {
         )}
       </ImageBackground>
 
-      {IS_DEVELOPMENT == 1 && <DevTools></DevTools>}
+      {IS_DEVELOPMENT == '1' && <DevTools></DevTools>}
 
       {userData.isLogged && userData.firstTime && (
         <Redirect href='/getStarted' />
@@ -161,3 +156,5 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
 });
+
+export default Index;

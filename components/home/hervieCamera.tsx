@@ -1,15 +1,16 @@
-import { Camera, CameraType } from 'expo-camera';
+import { BarCodeScanningResult, Camera, CameraType } from 'expo-camera';
 import { View, Image, StyleSheet, useWindowDimensions } from 'react-native';
 import { useCameraPermission } from '../../hooks/useCameraPermission';
 
-export default HervieCamera = ({ onBarCodeScanned, setCamera }) => {
+type Props = {
+  onBarCodeScanned: (scanningResult: BarCodeScanningResult) => void;
+  setCamera: (ref: Camera | null) => void;
+};
+
+const HervieCamera = ({ onBarCodeScanned, setCamera }: Props) => {
   const { hasCameraPermission } = useCameraPermission();
   const { height } = useWindowDimensions();
   const width = Math.round((height / 16) * 9);
-
-  const handleScan = (e) => {
-    onBarCodeScanned(e);
-  };
 
   return (
     <View style={styles.cameraView}>
@@ -32,7 +33,7 @@ export default HervieCamera = ({ onBarCodeScanned, setCamera }) => {
         }}
         type={CameraType.back}
         ratio='16:9'
-        onBarCodeScanned={handleScan}
+        onBarCodeScanned={onBarCodeScanned}
       />
     </View>
   );
@@ -45,3 +46,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
 });
+
+export default HervieCamera;

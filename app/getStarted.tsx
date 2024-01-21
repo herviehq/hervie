@@ -7,7 +7,7 @@ import { IS_DEVELOPMENT } from '@env';
 import { useState } from 'react';
 import { router } from 'expo-router';
 
-export default GetStarted = () => {
+const GetStarted = () => {
   const configStage = {
     SETTING_NAME: 1,
     SETTING_PREFS: 2,
@@ -48,17 +48,12 @@ export default GetStarted = () => {
             <Text style={styles.title}>Empecemos.</Text>
             <Text style={styles.subtitle}>¿Cómo te llamás?</Text>
             <TextInput
-              style={styles.input}
               placeholder='Tu nombre'
               inputMode='text'
               onChangeText={(newName) => setName(newName)}
             ></TextInput>
 
-            <MainButton
-              style={styles.submitBtn}
-              onPress={handleSubmitName}
-              value='Continuar'
-            />
+            <MainButton onPress={handleSubmitName} value='Continuar' />
           </View>
         )}
 
@@ -112,15 +107,11 @@ export default GetStarted = () => {
               preferencias.'
             />
 
-            <MainButton
-              style={styles.submitBtn}
-              onPress={handleSubmitPrefs}
-              value='Continuar'
-            />
+            <MainButton onPress={handleSubmitPrefs} value='Continuar' />
           </View>
         )}
       </View>
-      {IS_DEVELOPMENT == 1 && <DevTools></DevTools>}
+      {IS_DEVELOPMENT == '1' && <DevTools></DevTools>}
     </>
   );
 };
@@ -163,3 +154,5 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
 });
+
+export default GetStarted;

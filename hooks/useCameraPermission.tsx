@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Camera } from 'expo-camera';
 
 export const useCameraPermission = () => {
-  const [hasCameraPermission, setHasCameraPermission] = useState(null);
+  const [hasCameraPermission, setHasCameraPermission] = useState(false);
 
   useEffect(() => {
     (async () => {
