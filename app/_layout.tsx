@@ -5,6 +5,8 @@ import {
   Inter_400Regular,
   Inter_700Bold,
 } from '@expo-google-fonts/inter';
+import { IS_DEVELOPMENT } from '@env';
+import DevTools from '../components/devTools';
 
 export default function HomeLayout() {
   let [fontsLoaded, fontError] = useFonts({
@@ -16,5 +18,10 @@ export default function HomeLayout() {
   if (!fontsLoaded && !fontError) {
     return null;
   }
-  return <Slot />;
+  return (
+    <>
+      <Slot />
+      {IS_DEVELOPMENT === '1' && <DevTools />}
+    </>
+  );
 }

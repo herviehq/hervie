@@ -1,9 +1,7 @@
 import { View, Text, Image, StyleSheet } from 'react-native';
 import { TextInput, MainButton, SwitchOption } from '../components/ui-elements';
-import DevTools from '../components/devTools';
 import { StatusBar } from 'expo-status-bar';
 import Constants from 'expo-constants';
-import { IS_DEVELOPMENT } from '@env';
 import { useState } from 'react';
 import { router } from 'expo-router';
 
@@ -111,7 +109,6 @@ const GetStarted = () => {
           </View>
         )}
       </View>
-      {IS_DEVELOPMENT == '1' && <DevTools></DevTools>}
     </>
   );
 };

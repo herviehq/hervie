@@ -12,8 +12,6 @@ import { TextInput, MainButton } from '../components/ui-elements';
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { login } from '../data/user';
-import DevTools from '../components/devTools';
-import { IS_DEVELOPMENT } from '@env';
 
 const Index = () => {
   const { userData, setIsLogged } = useUser();
@@ -75,8 +73,6 @@ const Index = () => {
           </View>
         )}
       </ImageBackground>
-
-      {IS_DEVELOPMENT == '1' && <DevTools></DevTools>}
 
       {userData.isLogged && userData.firstTime && (
         <Redirect href='/getStarted' />

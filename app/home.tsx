@@ -3,8 +3,6 @@ import { StyleSheet, Text, View, Image } from 'react-native';
 import ProductBottomSheet from '../components/home/productBottomSheet';
 import HervieCamera from '../components/home/hervieCamera';
 import { StatusBar } from 'expo-status-bar';
-import DevTools from '../components/devTools';
-import { IS_DEVELOPMENT } from '@env';
 import { BarCodeScanningResult, Camera } from 'expo-camera';
 
 type BarCodeScan = (scanningResult: BarCodeScanningResult) => void;
@@ -40,8 +38,6 @@ const Home = () => {
           onBarCodeScanned={onBarCodeScanned}
           setCamera={setCamera}
         ></HervieCamera>
-
-        {IS_DEVELOPMENT == '1' && <DevTools></DevTools>}
 
         {scannedCode && (
           <ProductBottomSheet
