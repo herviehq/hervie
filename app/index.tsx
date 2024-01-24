@@ -11,21 +11,15 @@ import {
 import { TextInput, MainButton } from '../components/ui-elements';
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
-import { login } from '../data/user';
 
 const Index = () => {
-  const { userData, setIsLogged } = useUser();
+  const { loginWithPassword, isLogged, isFirstTime } = useUser();
   const [email, setEmail] = useState('');
   const [pass, setPass] = useState('');
   const [loginError, setLoginError] = useState(false);
 
   const handleLogin = () => {
-    const loginSuccess = login(email, pass);
-    if (loginSuccess) {
-      setIsLogged(true);
-    } else {
-      setLoginError(true);
-    }
+    loginWithPassword(email, pass);
   };
 
   return (
@@ -74,10 +68,8 @@ const Index = () => {
         )}
       </ImageBackground>
 
-      {userData.isLogged && userData.firstTime && (
-        <Redirect href='/getStarted' />
-      )}
-      {userData.isLogged && !userData.firstTime && <Redirect href='/home' />}
+      {isLogged() && isFirstTime() && <Redirect href='/getStarted' />}
+      {isLogged() && !isFirstTime() && <Redirect href='/home' />}
     </>
   );
 };
