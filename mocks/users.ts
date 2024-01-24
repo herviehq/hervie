@@ -1,5 +1,6 @@
 export let users: User[] = [
   {
+    id: 'dfasdfa-asdfasfdas-asdfasfdsa-asdfasf-asdfasdf',
     hervieid: 1,
     nombre: 'Tomas',
     email: 'test',
@@ -21,13 +22,35 @@ export const getUserCritsById = (id: number): UserCrits => {
   return { id_condicion, nombre_condicion, crits };
 };
 
-export const signInWithPassword = (email: string, pass: string): boolean => {
-  const found = users.find(
+export const getUserInfoByUUID = (id: string): UserInfo => {
+  const fileteredUsers = users.filter((user) => (user.id = id));
+  const { hervieid, nombre, id_condicion, nombre_condicion, crits } =
+    fileteredUsers[0];
+  return { hervieid, nombre, id_condicion, nombre_condicion, crits };
+};
+
+export const signInWithPassword = (
+  email: string,
+  pass: string
+): LoginResponse => {
+  const filteredUser = users.filter(
     (user) => user.email === email && user.pass === pass
   );
-  if (found) {
-    return true;
+  if (filteredUser.length != 0) {
+    return {
+      data: {
+        user: { id: filteredUser[0].id },
+      },
+      error: null,
+    };
   } else {
-    return false;
+    return {
+      data: {
+        user: {
+          id: null,
+        },
+      },
+      error: [],
+    };
   }
 };
