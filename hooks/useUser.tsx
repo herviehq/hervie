@@ -7,49 +7,64 @@ import {
 } from '../mocks/supabase';
 
 export const useUser = () => {
-  const initialValue: AppUser = {
-    isLogged: false,
-    isFirstTime: true,
-    user: null,
+  const [userInfo, setUserInfo] = useState<UserInfo | null>(null);
+  const [isLogged, setIsLogged] = useState(false);
+  const [isFirstTime, setIsFirstTime] = useState(true);
+
+  const getUserInfoFromAsyncStorage = async () => {
+    try {
+      const value = await AsyncStorage.getItem('user');
+      if (value) {
+        setUserInfo(JSON.parse(value));
+      }
+    } catch (error) {
+      console.error('AsyncStorage getItem error:', error);
+    }
   };
 
-  const [userData, setUserData] = useState(initialValue);
+  const getIsLoggedFromAsyncStorage = async () => {
+    try {
+      const value = await AsyncStorage.getItem('isLogged');
+      if (value) {
+        setUserInfo(JSON.parse(value));
+      }
+    } catch (error) {
+      console.error('AsyncStorage getItem error:', error);
+    }
+  };
+
+  const getIsFirstTimeFromAsyncStorage = async () => {
+    try {
+      const value = await AsyncStorage.getItem('isFirstTime');
+      if (value) {
+        setUserInfo(JSON.parse(value));
+      }
+    } catch (error) {
+      console.error('AsyncStorage getItem error:', error);
+    }
+  };
+
+  const updateIsLoggedOnAsyncStorage = async () => {
+    try {
+      await AsyncStorage.setItem('isLogged', JSON.stringify(isLogged));
+    } catch (error) {
+      console.error('AsyncStorage setItem error:', error);
+    }
+  };
+
+  const updateIsFirstTimeOnAsyncStorage = async () => {
+    try {
+      await AsyncStorage.setItem('isFirstTime', JSON.stringify(isFirstTime));
+    } catch (error) {
+      console.error('AsyncStorage setItem error:', error);
+    }
+  };
 
   useEffect(() => {
-    (async () => {
-      try {
-        const value = await AsyncStorage.getItem('user');
-        if (value) {
-          setUserData(JSON.parse(value));
-        } else {
-          setUserData(initialValue);
-        }
-        // setRetrievedFromStorage(true);
-      } catch (error) {
-        console.error('AsyncStorage getItem error:', error);
-      }
-    })();
+    getUserInfoFromAsyncStorage();
+    getIsLoggedFromAsyncStorage();
+    getIsFirstTimeFromAsyncStorage();
   }, []);
-
-  const setIsLogged = async (value: boolean) => {
-    const newData = { ...userData, isLogged: value };
-    try {
-      await AsyncStorage.setItem('user', JSON.stringify(newData));
-      setUserData(newData);
-    } catch (error) {
-      console.error('AsyncStorage setItem error:', error);
-    }
-  };
-
-  const setUserInfo = async (value: UserInfo) => {
-    const newData = { ...userData, user: value };
-    try {
-      await AsyncStorage.setItem('user', JSON.stringify(newData));
-      setUserData(newData);
-    } catch (error) {
-      console.error('AsyncStorage setItem error:', error);
-    }
-  };
 
   const loginWithPassword = (email: string, pass: string) => {
     const { data, error } = signInWithPassword(email, pass);
@@ -58,6 +73,7 @@ export const useUser = () => {
         const userInfo = getUserInfoByUUID(data.user.id);
         setUserInfo(userInfo);
         setIsLogged(true);
+        updateIsLoggedOnAsyncStorage();
       }
       return true;
     } else {
@@ -65,27 +81,23 @@ export const useUser = () => {
     }
   };
 
-  const userInfo = () => {
-    return userData.user;
+  const disableFirstTime = () => {
+    setIsFirstTime(false);
+    updateIsFirstTimeOnAsyncStorage();
   };
 
-  const isLogged = () => {
-    return userData.isLogged;
+  const getUserCrits = () => {
+    if (userInfo) {
+      return userInfo.crits;
+    } else return null;
   };
 
-  const isFirstTime = () => {
-    return userData.isFirstTime;
+  return {
+    userInfo,
+    isLogged,
+    isFirstTime,
+    loginWithPassword,
+    disableFirstTime,
+    getUserCrits,
   };
-
-  const setIsFirstTime = async (value: boolean) => {
-    const newData = { ...userData, isFirstTime: value };
-    try {
-      await AsyncStorage.setItem('user', JSON.stringify(newData));
-      setUserData(newData);
-    } catch (error) {
-      console.error('AsyncStorage setItem error:', error);
-    }
-  };
-
-  return { loginWithPassword, userInfo, isLogged, isFirstTime, setIsFirstTime };
 };

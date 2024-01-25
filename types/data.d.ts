@@ -19,20 +19,20 @@ type ProductInfo = {
 type User = {
   id: string;
   hervieid: number;
-  nombre: string;
+  nombre: string | null;
   email: string;
   pass: string;
-  id_condicion: number;
-  nombre_condicion: string;
-  crits: Crit[];
+  id_condicion: number | null;
+  nombre_condicion: string | null;
+  crits: Crit[] | null;
 };
 
 type UserInfo = {
   hervieid: number;
-  nombre: string;
-  id_condicion: number;
-  nombre_condicion: string;
-  crits: Crit[];
+  nombre: string | null;
+  id_condicion: number | null;
+  nombre_condicion: string | null;
+  crits: Crit[] | null;
 };
 
 type UserCrits = {

@@ -1,4 +1,4 @@
-import { Redirect } from 'expo-router';
+import { router } from 'expo-router';
 import { useUser } from '../hooks/useUser';
 import {
   Dimensions,
@@ -13,13 +13,22 @@ import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 
 const Index = () => {
-  const { loginWithPassword, isLogged, isFirstTime } = useUser();
+  const { loginWithPassword, isFirstTime } = useUser();
   const [email, setEmail] = useState('');
   const [pass, setPass] = useState('');
   const [loginError, setLoginError] = useState(false);
 
   const handleLogin = () => {
-    loginWithPassword(email, pass);
+    const loginSuccess = loginWithPassword(email, pass);
+    if (loginSuccess) {
+      if (isFirstTime) {
+        router.replace('/getStarted');
+      } else {
+        router.replace('/home');
+      }
+    } else {
+      setLoginError(true);
+    }
   };
 
   return (
@@ -67,9 +76,6 @@ const Index = () => {
           </View>
         )}
       </ImageBackground>
-
-      {isLogged() && isFirstTime() && <Redirect href='/getStarted' />}
-      {isLogged() && !isFirstTime() && <Redirect href='/home' />}
     </>
   );
 };
