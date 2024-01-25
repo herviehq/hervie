@@ -3,40 +3,20 @@ import { useUser } from '../hooks/useUser';
 import { router } from 'expo-router';
 
 const DevTools = () => {
-  const { userData, setIsLogged, setFirstTime } = useUser();
   const handleLogin = () => {
-    setIsLogged(false);
     router.replace('/');
   };
   const handleHome = () => {
     router.replace('/home');
   };
   const handleGetStarted = () => {
-    setIsLogged(true);
-    setFirstTime(true);
     router.replace('/getStarted');
-  };
-  const handleChangeIsLogged = () => {
-    setIsLogged(!userData.isLogged);
-  };
-  const handleChangeFirstTime = () => {
-    setFirstTime(!userData.firstTime);
   };
 
   return (
     <View style={styles.container}>
       <Text style={styles.title}>DevTools</Text>
       <View style={styles.buttonsView}>
-        <Button
-          title={`Logged: ${userData.isLogged}`}
-          color='#ffffff'
-          onPress={handleChangeIsLogged}
-        ></Button>
-        <Button
-          title={`FT: ${userData.firstTime}`}
-          color='#ffffff'
-          onPress={handleChangeFirstTime}
-        ></Button>
         <Button title='Login' color='#ffffff' onPress={handleLogin}></Button>
         <Button
           title={`Get Started`}
@@ -55,7 +35,7 @@ const styles = StyleSheet.create({
     width: '100%',
     flexDirection: 'column',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    justifyContent: 'center',
     bottom: 20,
     zIndex: 999,
     padding: 10,
@@ -69,7 +49,7 @@ const styles = StyleSheet.create({
   buttonsView: {
     width: '100%',
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    justifyContent: 'space-around',
   },
 });
 
