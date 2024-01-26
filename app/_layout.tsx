@@ -7,6 +7,7 @@ import {
 } from '@expo-google-fonts/inter';
 import { IS_DEVELOPMENT } from '@env';
 import DevTools from '../components/devTools';
+import { UserProvider } from '../context/user';
 
 export default function HomeLayout() {
   let [fontsLoaded, fontError] = useFonts({
@@ -19,9 +20,9 @@ export default function HomeLayout() {
     return null;
   }
   return (
-    <>
+    <UserProvider>
       <Slot />
       {IS_DEVELOPMENT === '1' && <DevTools />}
-    </>
+    </UserProvider>
   );
 }

@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useContext } from 'react';
+import { UserContext, UserContextType } from '../context/user';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   signInWithPassword,
@@ -7,9 +8,14 @@ import {
 } from '../mocks/supabase';
 
 export const useUser = () => {
-  const [userInfo, setUserInfo] = useState<UserInfo | null>(null);
-  const [isLogged, setIsLogged] = useState(false);
-  const [isFirstTime, setIsFirstTime] = useState(true);
+  const {
+    userInfo,
+    setUserInfo,
+    isLogged,
+    setIsLogged,
+    isFirstTime,
+    setIsFirstTime,
+  } = useContext(UserContext) as UserContextType;
 
   const getUserInfoFromAsyncStorage = async () => {
     try {
@@ -26,7 +32,10 @@ export const useUser = () => {
     try {
       const value = await AsyncStorage.getItem('isLogged');
       if (value) {
-        setUserInfo(JSON.parse(value));
+        setIsLogged(JSON.parse(value));
+      } else {
+        setIsLogged(false);
+        updateIsLoggedOnAsyncStorage(false);
       }
     } catch (error) {
       console.error('AsyncStorage getItem error:', error);
@@ -37,24 +46,28 @@ export const useUser = () => {
     try {
       const value = await AsyncStorage.getItem('isFirstTime');
       if (value) {
-        setUserInfo(JSON.parse(value));
+        setIsFirstTime(JSON.parse(value));
+      } else {
+        setIsFirstTime(true);
+        updateIsFirstTimeOnAsyncStorage(true);
       }
     } catch (error) {
       console.error('AsyncStorage getItem error:', error);
     }
   };
 
-  const updateIsLoggedOnAsyncStorage = async () => {
+  const updateIsLoggedOnAsyncStorage = async (value: boolean) => {
     try {
-      await AsyncStorage.setItem('isLogged', JSON.stringify(isLogged));
+      console.log(`IS LOGGED: ${value}`);
+      await AsyncStorage.setItem('isLogged', JSON.stringify(value));
     } catch (error) {
       console.error('AsyncStorage setItem error:', error);
     }
   };
 
-  const updateIsFirstTimeOnAsyncStorage = async () => {
+  const updateIsFirstTimeOnAsyncStorage = async (value: boolean) => {
     try {
-      await AsyncStorage.setItem('isFirstTime', JSON.stringify(isFirstTime));
+      await AsyncStorage.setItem('isFirstTime', JSON.stringify(value));
     } catch (error) {
       console.error('AsyncStorage setItem error:', error);
     }
@@ -73,7 +86,7 @@ export const useUser = () => {
         const userInfo = getUserInfoByUUID(data.user.id);
         setUserInfo(userInfo);
         setIsLogged(true);
-        updateIsLoggedOnAsyncStorage();
+        updateIsLoggedOnAsyncStorage(true);
       }
       return true;
     } else {
@@ -83,7 +96,7 @@ export const useUser = () => {
 
   const disableFirstTime = () => {
     setIsFirstTime(false);
-    updateIsFirstTimeOnAsyncStorage();
+    updateIsFirstTimeOnAsyncStorage(false);
   };
 
   const getUserCrits = () => {
