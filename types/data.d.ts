@@ -36,9 +36,9 @@ type UserInfo = {
 };
 
 type UserCrits = {
-  id_condicion: number;
-  nombre_condicion: string;
-  crits: Crit[];
+  id_condicion: number | null;
+  nombre_condicion: string | null;
+  crits: Crit[] | null;
 };
 
 type LoginResponse = {
