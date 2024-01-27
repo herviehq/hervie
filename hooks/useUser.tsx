@@ -58,7 +58,6 @@ export const useUser = () => {
 
   const updateIsLoggedOnAsyncStorage = async (value: boolean) => {
     try {
-      console.log(`IS LOGGED: ${value}`);
       await AsyncStorage.setItem('isLogged', JSON.stringify(value));
     } catch (error) {
       console.error('AsyncStorage setItem error:', error);
@@ -94,6 +93,11 @@ export const useUser = () => {
     }
   };
 
+  const logout = () => {
+    setIsLogged(false);
+    updateIsLoggedOnAsyncStorage(false);
+  };
+
   const disableFirstTime = () => {
     setIsFirstTime(false);
     updateIsFirstTimeOnAsyncStorage(false);
@@ -112,5 +116,6 @@ export const useUser = () => {
     loginWithPassword,
     disableFirstTime,
     getUserCrits,
+    logout,
   };
 };

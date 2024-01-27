@@ -3,6 +3,8 @@ import { useUser } from '../hooks/useUser';
 import { router } from 'expo-router';
 
 const DevTools = () => {
+  const { logout } = useUser();
+
   const handleRoot = () => {
     router.replace('/');
   };
@@ -14,6 +16,10 @@ const DevTools = () => {
   };
   const handleGetStarted = () => {
     router.replace('/getStarted');
+  };
+
+  const handleLogout = () => {
+    logout();
   };
 
   return (
@@ -28,6 +34,7 @@ const DevTools = () => {
           onPress={handleGetStarted}
         ></Button>
         <Button title='Home' color='#ffffff' onPress={handleHome}></Button>
+        <Button title='Logout' color='#ffffff' onPress={handleLogout}></Button>
       </View>
     </View>
   );
