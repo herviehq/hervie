@@ -13,8 +13,8 @@ const Index = () => {
       <StatusBar style='dark' translucent={true} hidden={false} />
       <View style={styles.container}></View>
       {!session && <Redirect href='/login' />}
-      {session && isFirstTime && <Redirect href='/getStarted' />}
-      {session && !isFirstTime && <Redirect href='/home' />}
+      {session && isFirstTime === true && <Redirect href='/getStarted' />}
+      {session && isFirstTime === false && <Redirect href='/home' />}
     </>
   );
 };
