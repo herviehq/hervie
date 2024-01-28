@@ -8,6 +8,7 @@ import {
 import { IS_DEVELOPMENT } from '@env';
 import DevTools from '../components/devTools';
 import { UserProvider } from '../context/user';
+import { AuthProvider } from '../context/authProvider';
 
 export default function HomeLayout() {
   let [fontsLoaded, fontError] = useFonts({
@@ -21,8 +22,10 @@ export default function HomeLayout() {
   }
   return (
     <UserProvider>
-      <Slot />
-      {IS_DEVELOPMENT === '1' && <DevTools />}
+      <AuthProvider>
+        <Slot />
+        {/* {IS_DEVELOPMENT === '1' && <DevTools />} */}
+      </AuthProvider>
     </UserProvider>
   );
 }

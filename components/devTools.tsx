@@ -1,9 +1,9 @@
 import { View, Text, Button, StyleSheet } from 'react-native';
-import { useUser } from '../hooks/useUser';
+import { useAuth } from '../hooks/useAuth';
 import { router } from 'expo-router';
 
 const DevTools = () => {
-  const { logout } = useUser();
+  const { signOut } = useAuth();
 
   const handleRoot = () => {
     router.replace('/');
@@ -19,7 +19,7 @@ const DevTools = () => {
   };
 
   const handleLogout = () => {
-    logout();
+    signOut();
   };
 
   return (

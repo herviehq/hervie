@@ -3,21 +3,23 @@ import { useUser } from '../hooks/useUser';
 import { Dimensions, View, StyleSheet } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { useAuth } from '../hooks/useAuth';
 
 const Index = () => {
-  const { isLogged, isFirstTime } = useUser();
+  const { session } = useAuth();
+  const { isFirstTime } = useUser();
 
   useEffect(() => {
-    if (isLogged === false) {
+    if (!session) {
       router.replace('/login');
     }
-    if (isLogged === true && isFirstTime === true) {
+    if (session && isFirstTime === true) {
       router.replace('/getStarted');
     }
-    if (isLogged === true && isFirstTime === false) {
+    if (session && isFirstTime === false) {
       router.replace('/home');
     }
-  }, [isLogged, isFirstTime]);
+  }, [session, isFirstTime]);
   return (
     <>
       <StatusBar style='dark' translucent={true} hidden={false} />
