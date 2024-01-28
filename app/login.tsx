@@ -64,7 +64,7 @@ const Login = () => {
               onChangeText={(newEmail) => setEmail(newEmail)}
             ></TextInput>
             <TextInput
-              inputMode='text'
+              inputMode='numeric'
               placeholder='Código de prueba'
               onChangeText={(newPass) => setPass(newPass)}
             ></TextInput>

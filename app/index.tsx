@@ -1,29 +1,20 @@
-import { router } from 'expo-router';
+import { Redirect } from 'expo-router';
 import { useUser } from '../hooks/useUser';
 import { Dimensions, View, StyleSheet } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
 import { useAuth } from '../hooks/useAuth';
 
 const Index = () => {
   const { session } = useAuth();
   const { isFirstTime } = useUser();
 
-  useEffect(() => {
-    if (!session) {
-      router.replace('/login');
-    }
-    if (session && isFirstTime === true) {
-      router.replace('/getStarted');
-    }
-    if (session && isFirstTime === false) {
-      router.replace('/home');
-    }
-  }, [session, isFirstTime]);
   return (
     <>
       <StatusBar style='dark' translucent={true} hidden={false} />
       <View style={styles.container}></View>
+      {!session && <Redirect href='/login' />}
+      {session && isFirstTime && <Redirect href='/getStarted' />}
+      {session && !isFirstTime && <Redirect href='/home' />}
     </>
   );
 };
