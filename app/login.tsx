@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
 import { useUser } from '../hooks/useUser';
+import { useAuth } from '../hooks/useAuth';
 import {
   Dimensions,
   View,
@@ -13,14 +14,15 @@ import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 
 const Login = () => {
-  const { loginWithPassword, isFirstTime } = useUser();
+  const { signInWithPassword } = useAuth();
+  const { isFirstTime } = useUser();
   const [email, setEmail] = useState('');
   const [pass, setPass] = useState('');
   const [loginError, setLoginError] = useState(false);
 
-  const handleLogin = () => {
-    const loginSuccess = loginWithPassword(email, pass);
-    if (loginSuccess) {
+  const handleLogin = async () => {
+    const signIn = await signInWithPassword(email, pass);
+    if (signIn && !signIn.error) {
       if (isFirstTime) {
         router.replace('/getStarted');
       } else {
@@ -28,6 +30,9 @@ const Login = () => {
       }
     } else {
       setLoginError(true);
+      setTimeout(() => {
+        setLoginError(false);
+      }, 2000);
     }
   };
 
@@ -59,7 +64,7 @@ const Login = () => {
               onChangeText={(newEmail) => setEmail(newEmail)}
             ></TextInput>
             <TextInput
-              inputMode='text'
+              inputMode='numeric'
               placeholder='Código de prueba'
               onChangeText={(newPass) => setPass(newPass)}
             ></TextInput>
