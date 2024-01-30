@@ -9,18 +9,25 @@ import {
   Image,
   ImageBackground,
 } from 'react-native';
-import { TextInput, MainButton } from '../components/ui-elements';
+import { TextInput, LoginButton } from '../components/ui-elements';
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
+
+const LOGIN_STATES = {
+  INIT: 0,
+  LOADING: 1,
+  ERROR: 2,
+};
 
 const Login = () => {
   const { signInWithPassword } = useAuth();
   const { isFirstTime } = useUser();
   const [email, setEmail] = useState('');
   const [pass, setPass] = useState('');
-  const [loginError, setLoginError] = useState(false);
+  const [loginState, setLoginState] = useState(LOGIN_STATES.INIT);
 
   const handleLogin = async () => {
+    setLoginState(LOGIN_STATES.LOADING);
     const signIn = await signInWithPassword(email, pass);
     if (signIn && !signIn.error) {
       if (isFirstTime) {
@@ -29,9 +36,9 @@ const Login = () => {
         router.replace('/home');
       }
     } else {
-      setLoginError(true);
+      setLoginState(LOGIN_STATES.ERROR);
       setTimeout(() => {
-        setLoginError(false);
+        setLoginState(LOGIN_STATES.INIT);
       }, 2000);
     }
   };
@@ -62,17 +69,23 @@ const Login = () => {
               placeholder='Email'
               inputMode='email'
               onChangeText={(newEmail) => setEmail(newEmail)}
+              editable={loginState !== LOGIN_STATES.LOADING}
             ></TextInput>
             <TextInput
               inputMode='numeric'
               placeholder='Código de prueba'
               onChangeText={(newPass) => setPass(newPass)}
+              editable={loginState !== LOGIN_STATES.LOADING}
             ></TextInput>
-            <MainButton onPress={handleLogin} value='Ingresar' />
+            <LoginButton
+              onPress={handleLogin}
+              value='Ingresar'
+              loading={loginState === LOGIN_STATES.LOADING}
+            />
           </View>
         </View>
 
-        {loginError && (
+        {loginState === LOGIN_STATES.ERROR && (
           <View style={styles.errorPopUp}>
             <Text style={styles.errorTitle}>Ocurrió un error.</Text>
             <Text style={styles.errorSubtitle}>

@@ -9,6 +9,7 @@ type Props = {
   placeholder: string;
   inputMode: InputModeOptions;
   onChangeText: (text: string) => void;
+  editable?: boolean;
 };
 
 export const TextInput = (props: Props) => {
@@ -18,6 +19,7 @@ export const TextInput = (props: Props) => {
       placeholder={props.placeholder}
       inputMode={props.inputMode}
       onChangeText={props.onChangeText}
+      editable={props.editable}
     ></RNTextInput>
   );
 };
