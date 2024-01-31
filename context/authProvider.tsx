@@ -9,7 +9,7 @@ import { useContext, useState, useEffect, createContext } from 'react';
 import { supabaseClient } from '../supabase/init';
 import { signInWithPassword, signOut } from '../supabase/auth';
 
-type AuthContextType = {
+export type AuthContextType = {
   session: Session | null | undefined;
   user: User | null | undefined;
   signInWithPassword: (
