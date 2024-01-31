@@ -1,11 +1,4 @@
-import {
-  ReactNode,
-  createContext,
-  useState,
-  useContext,
-  useEffect,
-} from 'react';
-import { AuthContext, AuthContextType } from './authProvider';
+import { ReactNode, createContext, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getUserCritsByUUID, getUserInfoByUUID } from '../supabase/user';
 import { User } from '@supabase/supabase-js';

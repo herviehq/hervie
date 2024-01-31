@@ -2,9 +2,8 @@ import { View, Text, Image, StyleSheet } from 'react-native';
 import { TextInput, MainButton, SwitchOption } from '../components/ui-elements';
 import { StatusBar } from 'expo-status-bar';
 import Constants from 'expo-constants';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { router } from 'expo-router';
-import { useUser } from '../hooks/useUser';
 
 const GetStarted = () => {
   const configStage = {
