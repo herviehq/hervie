@@ -6,15 +6,21 @@ import { useAuth } from '../hooks/useAuth';
 
 const Index = () => {
   const { session } = useAuth();
-  const { isFirstTime } = useUser();
+  const { userInfo } = useUser();
 
   return (
     <>
       <StatusBar style='dark' translucent={true} hidden={false} />
       <View style={styles.container}></View>
-      {!session && <Redirect href='/login' />}
-      {session && isFirstTime === true && <Redirect href='/getStarted' />}
-      {session && isFirstTime === false && <Redirect href='/home' />}
+      {session ? (
+        userInfo?.nombre !== null && userInfo?.id_condicion !== null ? (
+          <Redirect href='/home' />
+        ) : (
+          <Redirect href='/getStarted' />
+        )
+      ) : (
+        <Redirect href='/login' />
+      )}
     </>
   );
 };
@@ -25,7 +31,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     height: Dimensions.get('screen').height,
-    backgroundColor: '#60e7b2',
+    backgroundColor: '#000000',
   },
 });
 

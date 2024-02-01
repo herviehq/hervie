@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import Constants from 'expo-constants';
 import { useState } from 'react';
 import { router } from 'expo-router';
+import { useUser } from '../hooks/useUser';
 
 const GetStarted = () => {
   const configStage = {
@@ -22,13 +23,22 @@ const GetStarted = () => {
   const [currentStage, setCurrentStage] = useState(configStage.SETTING_NAME);
   const [name, setName] = useState('');
   const [selectedOption, setSelectedOption] = useState(0);
+  const { updateUserName, updateUserCondition } = useUser();
 
-  const handleSubmitName = () => {
-    setCurrentStage(configStage.SETTING_PREFS);
+  const handleSubmitName = async () => {
+    const error = await updateUserName(name.trim());
+    if (!error) {
+      setCurrentStage(configStage.SETTING_PREFS);
+    }
   };
 
-  const handleSubmitPrefs = () => {
-    router.replace('/home');
+  const handleSubmitPrefs = async () => {
+    if (selectedOption != 0) {
+      const error = await updateUserCondition(selectedOption);
+      if (!error) {
+        router.replace('/home');
+      }
+    }
   };
 
   return (

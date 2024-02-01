@@ -21,7 +21,7 @@ const LOGIN_STATES = {
 
 const Login = () => {
   const { signInWithPassword } = useAuth();
-  const { isFirstTime } = useUser();
+  const { userInfo } = useUser();
   const [email, setEmail] = useState('');
   const [pass, setPass] = useState('');
   const [loginState, setLoginState] = useState(LOGIN_STATES.INIT);
@@ -30,10 +30,10 @@ const Login = () => {
     setLoginState(LOGIN_STATES.LOADING);
     const signIn = await signInWithPassword(email, pass);
     if (signIn && !signIn.error) {
-      if (isFirstTime) {
-        router.replace('/getStarted');
-      } else {
+      if (userInfo?.nombre !== null && userInfo?.id_condicion !== null) {
         router.replace('/home');
+      } else {
+        router.replace('/getStarted');
       }
     } else {
       setLoginState(LOGIN_STATES.ERROR);

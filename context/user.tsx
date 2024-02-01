@@ -74,11 +74,19 @@ export function UserProvider({ children }: { children: ReactNode }) {
 
   const updateUserName = async (user: User, name: string) => {
     const { error } = await updateUserNameByUUID(user.id, name);
+    if (!error) {
+      fetchUserInfo(user);
+    }
     return error;
   };
 
   const updateUserCondition = async (user: User, conditionId: number) => {
     const { error } = await updateUserConditionByUUID(user.id, conditionId);
+    if (!error) {
+      if (!error) {
+        fetchUserInfo(user);
+      }
+    }
     return error;
   };
 
