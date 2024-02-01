@@ -38,11 +38,11 @@ export const updateUserNameByUUID = async (uuid: string, name: string) => {
 
 export const updateUserConditionByUUID = async (
   uuid: string,
-  condition: string
+  conditionId: number
 ) => {
   const { error } = await supabaseClient
     .from('Usuarios')
-    .update({ id_condicion: condition })
+    .update({ id_condicion: conditionId })
     .eq('uuid', uuid);
   return { error };
 };

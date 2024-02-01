@@ -10,6 +10,8 @@ export const useUser = () => {
     setUserInfo,
     isFirstTime,
     setIsFirstTime,
+    setUserName,
+    setUserCondition,
     fetchData,
   } = useContext(UserContext) as UserContextType;
   const { user } = useContext(AuthContext) as AuthContextType;
@@ -24,10 +26,24 @@ export const useUser = () => {
     }
   }, [user]);
 
+  const updateUserName = async (name: string) => {
+    if (user) {
+      return await setUserName(user, name);
+    }
+  };
+
+  const updateUserCondition = async (conditionId: number) => {
+    if (user) {
+      return await setUserCondition(user, conditionId);
+    }
+  };
+
   return {
     crits,
     userInfo,
     isFirstTime,
     disableFirstTime,
+    updateUserName,
+    updateUserCondition,
   };
 };

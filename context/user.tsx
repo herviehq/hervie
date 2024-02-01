@@ -1,7 +1,12 @@
 import { ReactNode, createContext, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { getUserCritsByUUID, getUserInfoByUUID } from '../supabase/user';
-import { User } from '@supabase/supabase-js';
+import {
+  getUserCritsByUUID,
+  getUserInfoByUUID,
+  updateUserConditionByUUID,
+  updateUserNameByUUID,
+} from '../supabase/user';
+import { PostgrestError, User } from '@supabase/supabase-js';
 
 export type UserContextType = {
   crits: Crit[] | null;
@@ -10,6 +15,11 @@ export type UserContextType = {
   setUserInfo: (value: UserInfo) => void;
   isFirstTime: boolean | null;
   setIsFirstTime: (value: boolean) => void;
+  setUserName: (user: User, name: string) => Promise<PostgrestError | null>;
+  setUserCondition: (
+    user: User,
+    conditionId: number
+  ) => Promise<PostgrestError | null>;
   fetchData: (user: User) => void;
 };
 
@@ -62,6 +72,16 @@ export function UserProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const updateUserName = async (user: User, name: string) => {
+    const { error } = await updateUserNameByUUID(user.id, name);
+    return error;
+  };
+
+  const updateUserCondition = async (user: User, conditionId: number) => {
+    const { error } = await updateUserConditionByUUID(user.id, conditionId);
+    return error;
+  };
+
   const fetchData = (user: User) => {
     if (!userInfo) {
       fetchUserInfo(user);
@@ -81,6 +101,8 @@ export function UserProvider({ children }: { children: ReactNode }) {
         setUserInfo,
         isFirstTime,
         setIsFirstTime: updateIsFirstTime,
+        setUserName: updateUserName,
+        setUserCondition: updateUserCondition,
         fetchData,
       }}
     >
