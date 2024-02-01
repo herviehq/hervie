@@ -2,16 +2,27 @@ import { View, Text, StyleSheet, Image } from 'react-native';
 
 type Props = {
   scannedCode: string;
+  productInfo: ProductInfo | null;
+  matchedCrits: Crit[] | null;
 };
 
-const ProductShortInfo = ({ scannedCode }: Props) => {
+const ProductShortInfo = ({
+  scannedCode,
+  productInfo,
+  matchedCrits,
+}: Props) => {
   return (
     <View style={styles.main}>
-      <Text style={styles.titleOK}>Podés comerlo!</Text>
+      {matchedCrits && matchedCrits.length === 0 && (
+        <Text style={styles.titleOK}>Podés comerlo!</Text>
+      )}
+      {matchedCrits && matchedCrits.length !== 0 && (
+        <Text style={styles.titleNotOK}>No podés comerlo</Text>
+      )}
       <View style={styles.content}>
         <View style={styles.productInfo}>
-          <Text style={styles.productName}>Saladix Jamón</Text>
-          <Text style={styles.productBrand}>Arcor</Text>
+          <Text style={styles.productName}>{productInfo?.nombre_producto}</Text>
+          <Text style={styles.productBrand}>{productInfo?.marca_producto}</Text>
         </View>
         <Image
           source={require('../../assets/no-image.png')}
@@ -31,6 +42,16 @@ const styles = StyleSheet.create({
     fontSize: 18,
     marginVertical: 4,
     backgroundColor: '#60e7b2',
+    width: '100%',
+    paddingVertical: 10,
+    textAlign: 'center',
+    borderRadius: 10,
+  },
+  titleNotOK: {
+    fontFamily: 'Inter_400Regular',
+    fontSize: 18,
+    marginVertical: 4,
+    backgroundColor: '#fa7a7a',
     width: '100%',
     paddingVertical: 10,
     textAlign: 'center',

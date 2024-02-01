@@ -39,16 +39,12 @@ const Home = () => {
           setCamera={setCamera}
         ></HervieCamera>
 
-        {/* {scannedCode && (
+        {scannedCode && (
           <ProductBottomSheet
             scannedCode={scannedCode}
             close={onBottomSheetClosed}
           ></ProductBottomSheet>
-        )} */}
-        <ProductBottomSheet
-          scannedCode={'1123456123456'}
-          close={onBottomSheetClosed}
-        ></ProductBottomSheet>
+        )}
       </View>
     </>
   );

@@ -1,8 +1,9 @@
-import { useRef, useMemo, useState } from 'react';
+import { useRef, useMemo, useState, useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import BottomSheet from '@gorhom/bottom-sheet';
 import ProductShortInfo from './productShortInfo';
 import ProductFullInfo from './productFullInfo';
+import { useProduct } from '../../hooks/useProduct';
 
 type Props = {
   scannedCode: string;
@@ -14,6 +15,9 @@ const ProductBottomSheet = ({ scannedCode, close, style }: Props) => {
   const bottomSheetRef = useRef(null);
   const snapPoints = useMemo(() => ['30%', '100%'], []);
   const [isExpanded, setIsExpanded] = useState(false);
+  const { checkProduct } = useProduct();
+  const [productInfo, setProductInfo] = useState<ProductInfo | null>(null);
+  const [matchedCrits, setMatchedCrits] = useState<Crit[] | null>(null);
 
   const handleSnapPointChange = (index: number) => {
     if (index === 1) {
@@ -22,6 +26,20 @@ const ProductBottomSheet = ({ scannedCode, close, style }: Props) => {
       setIsExpanded(false);
     }
   };
+
+  const handleCheck = async () => {
+    if (scannedCode) {
+      const product = await checkProduct(parseInt(scannedCode));
+      if (product) {
+        setProductInfo(product.productInfo);
+        setMatchedCrits(product.matchedCrits);
+      }
+    }
+  };
+
+  useEffect(() => {
+    handleCheck();
+  }, []);
 
   return (
     <BottomSheet
@@ -38,7 +56,11 @@ const ProductBottomSheet = ({ scannedCode, close, style }: Props) => {
       {isExpanded ? (
         <ProductFullInfo scannedCode={scannedCode}></ProductFullInfo>
       ) : (
-        <ProductShortInfo scannedCode={scannedCode}></ProductShortInfo>
+        <ProductShortInfo
+          scannedCode={scannedCode}
+          productInfo={productInfo}
+          matchedCrits={matchedCrits}
+        ></ProductShortInfo>
       )}
     </BottomSheet>
   );
