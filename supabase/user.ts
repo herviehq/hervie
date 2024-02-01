@@ -1,11 +1,6 @@
 import { PostgrestError } from '@supabase/supabase-js';
 import { supabaseClient } from './init';
 
-type Crit = {
-  id_crit: number;
-  nombre_crit: string;
-};
-
 export const getUserInfoByUUID = async (uuid: string) => {
   const { data, error } = (await supabaseClient.rpc('get_user_info_by_uuid', {
     param_id: uuid,

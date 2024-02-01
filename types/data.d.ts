@@ -3,17 +3,10 @@ type Crit = {
   nombre_crit: string;
 };
 
-type Product = {
-  codigo: number;
-  nombre: string;
-  marca: string;
-  crits: Crit[] | [];
-};
-
 type ProductInfo = {
-  nombre: string;
-  marca: string;
-  crits: Crit[];
+  id_producto: number;
+  nombre_producto: string;
+  marca_producto: string;
 };
 
 type UserInfo = {
