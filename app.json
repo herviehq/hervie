@@ -2,7 +2,7 @@
   "expo": {
     "name": "Hervie",
     "slug": "hervie",
-    "version": "0.0.3",
+    "version": "0.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
