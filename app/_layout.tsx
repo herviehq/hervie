@@ -1,4 +1,4 @@
-import { Slot } from 'expo-router';
+import { Stack } from 'expo-router';
 import {
   useFonts,
   Inter_300Light,
@@ -23,7 +23,7 @@ export default function HomeLayout() {
   return (
     <UserProvider>
       <AuthProvider>
-        <Slot />
+        <Stack screenOptions={{ headerShown: false }} />
         {IS_DEVELOPMENT === '1' && <DevTools />}
       </AuthProvider>
     </UserProvider>
