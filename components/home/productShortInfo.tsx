@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
   swipeUpText: {
     fontFamily: 'Inter_400Regular',
     fontSize: 14,
-    paddingTop: 16,
+    paddingTop: 8,
   },
 });
 

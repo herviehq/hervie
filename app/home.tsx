@@ -3,6 +3,7 @@ import { StyleSheet, Text, View, Image } from 'react-native';
 import ProductBottomSheet from '../components/home/productBottomSheet';
 import HervieCamera from '../components/home/hervieCamera';
 import { StatusBar } from 'expo-status-bar';
+import Constants from 'expo-constants';
 import { BarCodeScanningResult, Camera } from 'expo-camera';
 
 type BarCodeScan = (scanningResult: BarCodeScanningResult) => void;
@@ -23,13 +24,13 @@ const Home = () => {
 
   return (
     <>
-      <StatusBar style='dark' translucent={false} hidden={false} />
+      <StatusBar style='dark' translucent={true} hidden={false} />
       <View style={styles.container}>
         <View style={styles.titles}>
-          <Image
+          {/* <Image
             style={styles.logo}
             source={require('../assets/imagotipo.png')}
-          />
+          /> */}
           <Text style={styles.title}>
             Acercá el código de barras del producto a la cámara del teléfono.
           </Text>
@@ -58,22 +59,24 @@ const styles = StyleSheet.create({
   },
   titles: {
     position: 'absolute',
+    top: Constants.statusBarHeight + 20,
     paddingTop: 20,
     paddingBottom: 20,
     zIndex: 0,
     alignItems: 'center',
     justifyContent: 'center',
-    width: '100%',
+    width: '90%',
     backgroundColor: '#fff',
+    borderRadius: 10,
   },
   title: {
     fontFamily: 'Inter_300Light',
     fontSize: 18,
     color: '#000',
     marginHorizontal: 20,
-    width: '75%',
+    width: '90%',
     textAlign: 'center',
-    paddingTop: 10,
+    paddingTop: 0,
   },
   logo: {
     height: 30,

@@ -5,6 +5,8 @@ import ProductShortInfo from './productShortInfo';
 import ProductFullInfo from './productFullInfo';
 import { useProduct } from '../../hooks/useProduct';
 import ProductNotFound from './productNotFound';
+import Constants from 'expo-constants';
+import { StatusBar } from 'expo-status-bar';
 
 type Props = {
   scannedCode: string;
@@ -15,6 +17,7 @@ type Props = {
 const ProductBottomSheet = ({ scannedCode, close, style }: Props) => {
   const bottomSheetRef = useRef(null);
   const snapPoints = useMemo(() => ['30%', '100%'], []);
+  const snapPointsNotFound = useMemo(() => ['30%'], []);
   const [isExpanded, setIsExpanded] = useState(false);
   const { checkProduct } = useProduct();
   const [productInfo, setProductInfo] = useState<ProductInfo | null>();
@@ -48,13 +51,13 @@ const ProductBottomSheet = ({ scannedCode, close, style }: Props) => {
     <BottomSheet
       ref={bottomSheetRef}
       index={0}
-      snapPoints={snapPoints}
+      snapPoints={productInfo ? snapPoints : snapPointsNotFound}
       animateOnMount={true}
       enablePanDownToClose={true}
       onClose={close}
       onChange={handleSnapPointChange}
+      topInset={Constants.statusBarHeight}
       handleIndicatorStyle={styles.bottomSheetHandle}
-      style={style}
     >
       {productInfo &&
         (isExpanded ? (
@@ -73,7 +76,7 @@ const ProductBottomSheet = ({ scannedCode, close, style }: Props) => {
 
 const styles = StyleSheet.create({
   bottomSheetHandle: {
-    width: '30%',
+    width: '10%',
     marginVertical: 10,
   },
 });

@@ -12,6 +12,9 @@ const ProductNotFound = () => {
           No te preocupes, agregamos nuevos artículos todos los dias.
         </Text>
       </View>
+      <Text style={styles.swipeUpText}>
+        Deslizá hacia abajo para volver a la cámara
+      </Text>
     </View>
   );
 };
@@ -51,6 +54,11 @@ const styles = StyleSheet.create({
     fontFamily: 'Inter_400Regular',
     fontSize: 16,
     textAlign: 'center',
+  },
+  swipeUpText: {
+    fontFamily: 'Inter_400Regular',
+    fontSize: 14,
+    paddingTop: 8,
   },
 });
 
