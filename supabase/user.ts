@@ -2,14 +2,16 @@ import { PostgrestError } from '@supabase/supabase-js';
 import { supabaseClient } from './init';
 
 export const getUserInfoByUUID = async (uuid: string) => {
-  const { data, error } = (await supabaseClient.rpc('get_user_info_by_uuid', {
+  let res = (await supabaseClient.rpc('get_user_info_by_uuid', {
     param_id: uuid,
-  })) as { data: UserInfo; error: PostgrestError | null };
+  })) as { data: UserInfo[]; error: PostgrestError | null };
+  const data = res.data[0];
+  const error = res.error;
   return { data, error };
 };
 
 export const getUserCritsByUUID = async (uuid: string) => {
-  const { data, error } = (await supabaseClient.rpc('get_user_crits_by_uuid', {
+  let { data, error } = (await supabaseClient.rpc('get_user_crits_by_uuid', {
     param_id: uuid,
   })) as { data: Crit[]; error: PostgrestError | null };
   return { data, error };
