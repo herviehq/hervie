@@ -42,7 +42,7 @@ export const AuthContext = createContext<AuthContextType>({
 });
 
 export const AuthProvider = ({ children }: any) => {
-  const [user, setUser] = useState<User>();
+  const [user, setUser] = useState<User | null>();
   const [session, setSession] = useState<Session | null>();
   const [loading, setLoading] = useState(true);
 
@@ -53,15 +53,25 @@ export const AuthProvider = ({ children }: any) => {
         error,
       } = await supabaseClient.auth.getSession();
       if (error) throw error;
-      setSession(session);
-      setUser(session?.user);
+      if (session) {
+        setSession(session);
+        setUser(session?.user);
+      } else {
+        setSession(null);
+        setUser(null);
+      }
       setLoading(false);
     };
 
     const { data: listener } = supabaseClient.auth.onAuthStateChange(
       (_event, session) => {
-        setSession(session);
-        setUser(session?.user);
+        if (session) {
+          setSession(session);
+          setUser(session?.user);
+        } else {
+          setSession(null);
+          setUser(null);
+        }
         setLoading(false);
       }
     );

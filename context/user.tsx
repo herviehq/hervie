@@ -20,7 +20,7 @@ export type UserContextType = {
     user: User,
     conditionId: number
   ) => Promise<PostgrestError | null>;
-  fetchData: (user: User) => void;
+  fetchData: (user: User | null | undefined) => void;
 };
 
 export const UserContext = createContext<UserContextType | null>(null);
@@ -30,7 +30,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
   const [crits, setCrits] = useState<Crit[] | null>();
   const [isFirstTime, setIsFirstTime] = useState<boolean | null>(null);
 
-  const fetchUserInfo = async (user: User) => {
+  const fetchUserInfo = async (user: User | null | undefined) => {
     if (user) {
       const { data, error } = await getUserInfoByUUID(user.id);
       if (!error) {
@@ -38,9 +38,12 @@ export function UserProvider({ children }: { children: ReactNode }) {
         await AsyncStorage.setItem('userInfo', JSON.stringify(data));
       }
     }
+    if (user === null) {
+      setUserInfo(null);
+    }
   };
 
-  const fetchUserCrits = async (user: User) => {
+  const fetchUserCrits = async (user: User | null | undefined) => {
     if (user) {
       const { data, error } = await getUserCritsByUUID(user.id);
       if (!error) {
@@ -90,7 +93,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
     return error;
   };
 
-  const fetchData = (user: User) => {
+  const fetchData = (user: User | null | undefined) => {
     if (!userInfo) {
       fetchUserInfo(user);
     }

@@ -21,9 +21,7 @@ export const useUser = () => {
   };
 
   useEffect(() => {
-    if (user) {
-      fetchData(user);
-    }
+    fetchData(user);
   }, [user]);
 
   const updateUserName = async (name: string) => {
