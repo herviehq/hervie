@@ -19,7 +19,7 @@ export const useProduct = () => {
   const checkProduct = async (barcode: number) => {
     const { data: productInfo, error: infoError } =
       await getProductInfoByBarcode(barcode);
-    if (!infoError) {
+    if (productInfo && !infoError) {
       const { data: productCrits, error: critsError } =
         await getProductCritsByBarcode(barcode);
       if (!critsError && userCrits) {

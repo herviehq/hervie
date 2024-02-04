@@ -4,6 +4,7 @@ import BottomSheet from '@gorhom/bottom-sheet';
 import ProductShortInfo from './productShortInfo';
 import ProductFullInfo from './productFullInfo';
 import { useProduct } from '../../hooks/useProduct';
+import ProductNotFound from './productNotFound';
 
 type Props = {
   scannedCode: string;
@@ -16,7 +17,7 @@ const ProductBottomSheet = ({ scannedCode, close, style }: Props) => {
   const snapPoints = useMemo(() => ['30%', '100%'], []);
   const [isExpanded, setIsExpanded] = useState(false);
   const { checkProduct } = useProduct();
-  const [productInfo, setProductInfo] = useState<ProductInfo | null>(null);
+  const [productInfo, setProductInfo] = useState<ProductInfo | null>();
   const [matchedCrits, setMatchedCrits] = useState<Crit[] | null>(null);
 
   const handleSnapPointChange = (index: number) => {
@@ -33,6 +34,8 @@ const ProductBottomSheet = ({ scannedCode, close, style }: Props) => {
       if (product) {
         setProductInfo(product.productInfo);
         setMatchedCrits(product.matchedCrits);
+      } else {
+        setProductInfo(null);
       }
     }
   };
@@ -53,15 +56,17 @@ const ProductBottomSheet = ({ scannedCode, close, style }: Props) => {
       handleIndicatorStyle={styles.bottomSheetHandle}
       style={style}
     >
-      {isExpanded ? (
-        <ProductFullInfo scannedCode={scannedCode}></ProductFullInfo>
-      ) : (
-        <ProductShortInfo
-          scannedCode={scannedCode}
-          productInfo={productInfo}
-          matchedCrits={matchedCrits}
-        ></ProductShortInfo>
-      )}
+      {productInfo &&
+        (isExpanded ? (
+          <ProductFullInfo scannedCode={scannedCode}></ProductFullInfo>
+        ) : (
+          <ProductShortInfo
+            scannedCode={scannedCode}
+            productInfo={productInfo}
+            matchedCrits={matchedCrits}
+          ></ProductShortInfo>
+        ))}
+      {productInfo === null && <ProductNotFound />}
     </BottomSheet>
   );
 };
