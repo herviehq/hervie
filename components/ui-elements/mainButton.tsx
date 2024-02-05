@@ -1,5 +1,5 @@
 import {
-  Pressable,
+  TouchableOpacity,
   Text,
   StyleSheet,
   GestureResponderEvent,
@@ -14,9 +14,12 @@ type Props = {
 
 export const MainButton = (props: Props) => {
   return (
-    <Pressable style={[styles.submitBtn, props.style]} onPress={props.onPress}>
+    <TouchableOpacity
+      style={[styles.submitBtn, props.style]}
+      onPress={props.onPress}
+    >
       <Text style={[styles.submitText, props.textStyle]}>{props.value}</Text>
-    </Pressable>
+    </TouchableOpacity>
   );
 };
 

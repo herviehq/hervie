@@ -1,12 +1,11 @@
 import { useRef, useMemo, useState, useEffect } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 import BottomSheet from '@gorhom/bottom-sheet';
 import ProductShortInfo from './productShortInfo';
 import ProductFullInfo from './productFullInfo';
 import { useProduct } from '../../hooks/useProduct';
 import ProductNotFound from './productNotFound';
 import Constants from 'expo-constants';
-import { StatusBar } from 'expo-status-bar';
 
 type Props = {
   scannedCode: string;

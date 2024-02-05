@@ -13,7 +13,7 @@ const ProductNotFound = () => {
         </Text>
       </View>
       <Text style={styles.swipeUpText}>
-        Deslizá hacia abajo para volver a la cámara
+        Deslizá hacia abajo para volver a la cámara.
       </Text>
     </View>
   );

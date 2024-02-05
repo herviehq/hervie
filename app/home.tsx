@@ -5,6 +5,7 @@ import HervieCamera from '../components/home/hervieCamera';
 import { StatusBar } from 'expo-status-bar';
 import Constants from 'expo-constants';
 import { BarCodeScanningResult, Camera } from 'expo-camera';
+import { validateBarcode } from '../utils/barcodeUtils';
 
 type BarCodeScan = (scanningResult: BarCodeScanningResult) => void;
 
@@ -13,8 +14,10 @@ const Home = () => {
   const [scannedCode, setScannedCode] = useState<string | null>(null);
 
   const onBarCodeScanned: BarCodeScan = (e) => {
-    setScannedCode(e.data);
-    camera && camera.pausePreview();
+    if (validateBarcode(e.data)) {
+      setScannedCode(e.data);
+      camera && camera.pausePreview();
+    }
   };
 
   const onBottomSheetClosed = () => {

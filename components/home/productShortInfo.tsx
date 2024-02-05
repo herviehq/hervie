@@ -14,10 +14,10 @@ const ProductShortInfo = ({
   return (
     <View style={styles.main}>
       {matchedCrits && matchedCrits.length === 0 && (
-        <Text style={styles.titleOK}>Podés comerlo!</Text>
+        <Text style={styles.titleOK}>¡Podés comerlo!</Text>
       )}
       {matchedCrits && matchedCrits.length !== 0 && (
-        <Text style={styles.titleNotOK}>No podés comerlo</Text>
+        <Text style={styles.titleNotOK}>No podés comerlo.</Text>
       )}
       <View style={styles.content}>
         <View style={styles.productInfo}>
@@ -30,7 +30,7 @@ const ProductShortInfo = ({
         ></Image>
       </View>
       <Text style={styles.swipeUpText}>
-        Deslizá hacia arriba para ver más detalles
+        Deslizá hacia arriba para ver más detalles.
       </Text>
     </View>
   );
