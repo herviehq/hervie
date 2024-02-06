@@ -60,7 +60,11 @@ const ProductBottomSheet = ({ scannedCode, close, style }: Props) => {
     >
       {productInfo &&
         (isExpanded ? (
-          <ProductFullInfo scannedCode={scannedCode}></ProductFullInfo>
+          <ProductFullInfo
+            scannedCode={scannedCode}
+            productInfo={productInfo}
+            matchedCrits={matchedCrits}
+          ></ProductFullInfo>
         ) : (
           <ProductShortInfo
             scannedCode={scannedCode}
