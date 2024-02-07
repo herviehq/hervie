@@ -30,7 +30,7 @@ const ProductShortInfo = ({
         ></Image>
       </View>
       <Text style={styles.swipeUpText}>
-        Deslizá hacia arriba para ver más detalles.
+        Deslizá hacia abajo para volver a la cámara.
       </Text>
     </View>
   );
