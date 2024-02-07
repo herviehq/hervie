@@ -1,4 +1,5 @@
 import { View, Text, StyleSheet, Image } from 'react-native';
+import Animated, { FadeIn } from 'react-native-reanimated';
 
 type Props = {
   scannedCode: string;
@@ -12,7 +13,7 @@ const ProductShortInfo = ({
   matchedCrits,
 }: Props) => {
   return (
-    <View style={styles.main}>
+    <Animated.View style={styles.main} entering={FadeIn.duration(200)}>
       {matchedCrits && matchedCrits.length === 0 && (
         <Text style={styles.titleOK}>¡Podés comerlo!</Text>
       )}
@@ -32,7 +33,7 @@ const ProductShortInfo = ({
       <Text style={styles.swipeUpText}>
         Deslizá hacia abajo para volver a la cámara.
       </Text>
-    </View>
+    </Animated.View>
   );
 };
 

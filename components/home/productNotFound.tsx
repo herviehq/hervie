@@ -1,8 +1,9 @@
 import { View, Text, StyleSheet } from 'react-native';
+import Animated, { FadeIn } from 'react-native-reanimated';
 
 const ProductNotFound = () => {
   return (
-    <View style={styles.main}>
+    <Animated.View style={styles.main} entering={FadeIn.duration(200)}>
       <Text style={styles.title}>Ups...</Text>
       <View style={styles.content}>
         <Text style={styles.subtitle}>
@@ -15,7 +16,7 @@ const ProductNotFound = () => {
       <Text style={styles.swipeUpText}>
         Deslizá hacia abajo para volver a la cámara.
       </Text>
-    </View>
+    </Animated.View>
   );
 };
 
