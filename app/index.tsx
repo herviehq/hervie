@@ -28,7 +28,7 @@ const Index = () => {
           userInfo?.nombre !== null && userInfo?.id_condicion !== null ? (
             <Redirect href='/home' />
           ) : (
-            <Redirect href='/getStarted' />
+            <Redirect href='/getStarted/settingName' />
           )
         ) : (
           <Redirect href='/login' />

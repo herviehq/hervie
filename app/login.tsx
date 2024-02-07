@@ -34,7 +34,7 @@ const Login = () => {
       if (userInfo?.nombre !== null && userInfo?.id_condicion !== null) {
         router.replace('/home');
       } else {
-        router.replace('/getStarted');
+        router.replace('/getStarted/settingName');
       }
     } else {
       setLoginState(LOGIN_STATES.ERROR);

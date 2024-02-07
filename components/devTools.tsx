@@ -15,7 +15,7 @@ const DevTools = () => {
     router.replace('/home');
   };
   const handleGetStarted = () => {
-    router.replace('/getStarted');
+    router.replace('/getStarted/settingName');
   };
 
   const handleLogout = () => {
