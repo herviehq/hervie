@@ -1,8 +1,7 @@
 import { useRef, useMemo, useState, useEffect } from 'react';
 import { StyleSheet } from 'react-native';
 import BottomSheet, { BottomSheetView } from '@gorhom/bottom-sheet';
-import ProductShortInfo from './productShortInfo';
-import ProductFullInfo from './productFullInfo';
+import ProductInfo from './productInfo';
 import { useProduct } from '../../hooks/useProduct';
 import ProductNotFound from './productNotFound';
 import Constants from 'expo-constants';
@@ -15,7 +14,7 @@ type Props = {
 
 const ProductBottomSheet = ({ scannedCode, close, style }: Props) => {
   const bottomSheetRef = useRef(null);
-  const snapPoints = useMemo(() => ['100%'], []);
+  const snapPoints = useMemo(() => ['30%', '100%'], []);
   const snapPointsNotFound = useMemo(() => ['30%'], []);
   const [isExpanded, setIsExpanded] = useState(false);
   const { checkProduct } = useProduct();
@@ -47,40 +46,40 @@ const ProductBottomSheet = ({ scannedCode, close, style }: Props) => {
   }, []);
 
   return (
-    <BottomSheet
-      ref={bottomSheetRef}
-      index={0}
-      snapPoints={productInfo ? snapPoints : snapPointsNotFound}
-      animateOnMount={true}
-      enablePanDownToClose={true}
-      onClose={close}
-      onChange={handleSnapPointChange}
-      topInset={Constants.statusBarHeight}
-      handleIndicatorStyle={styles.bottomSheetHandle}
-      enableDynamicSizing={true}
-    >
-      <BottomSheetView>
-        {productInfo &&
-          (isExpanded ? (
-            <ProductFullInfo
-              scannedCode={scannedCode}
-              productInfo={productInfo}
-              matchedCrits={matchedCrits}
-            ></ProductFullInfo>
-          ) : (
-            <ProductShortInfo
-              scannedCode={scannedCode}
-              productInfo={productInfo}
-              matchedCrits={matchedCrits}
-            ></ProductShortInfo>
-          ))}
-        {productInfo === null && <ProductNotFound />}
-      </BottomSheetView>
-    </BottomSheet>
+    <>
+      <BottomSheet
+        ref={bottomSheetRef}
+        index={0}
+        snapPoints={productInfo ? snapPoints : snapPointsNotFound}
+        animateOnMount={true}
+        enablePanDownToClose={true}
+        onClose={close}
+        onChange={handleSnapPointChange}
+        topInset={Constants.statusBarHeight}
+        handleIndicatorStyle={styles.bottomSheetHandle}
+      >
+        <BottomSheetView>
+          {
+            productInfo && (
+              <ProductInfo
+                scannedCode={scannedCode}
+                productInfo={productInfo}
+                matchedCrits={matchedCrits}
+              ></ProductInfo>
+            )
+            // ))}
+          }
+          {productInfo === null && <ProductNotFound />}
+        </BottomSheetView>
+      </BottomSheet>
+    </>
   );
 };
 
 const styles = StyleSheet.create({
+  bottomSheet: {
+    backgroundColor: '#ffffff',
+  },
   bottomSheetHandle: {
     width: '10%',
     marginVertical: 10,
