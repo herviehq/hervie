@@ -60,6 +60,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Inter_400Regular',
     fontSize: 14,
     paddingTop: 8,
+    marginBottom: 12,
   },
 });
 

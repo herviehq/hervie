@@ -1,6 +1,6 @@
 import { useRef, useMemo, useState, useEffect } from 'react';
 import { StyleSheet } from 'react-native';
-import BottomSheet from '@gorhom/bottom-sheet';
+import BottomSheet, { BottomSheetView } from '@gorhom/bottom-sheet';
 import ProductShortInfo from './productShortInfo';
 import ProductFullInfo from './productFullInfo';
 import { useProduct } from '../../hooks/useProduct';
@@ -15,7 +15,7 @@ type Props = {
 
 const ProductBottomSheet = ({ scannedCode, close, style }: Props) => {
   const bottomSheetRef = useRef(null);
-  const snapPoints = useMemo(() => ['30%'], []);
+  const snapPoints = useMemo(() => ['100%'], []);
   const snapPointsNotFound = useMemo(() => ['30%'], []);
   const [isExpanded, setIsExpanded] = useState(false);
   const { checkProduct } = useProduct();
@@ -57,22 +57,25 @@ const ProductBottomSheet = ({ scannedCode, close, style }: Props) => {
       onChange={handleSnapPointChange}
       topInset={Constants.statusBarHeight}
       handleIndicatorStyle={styles.bottomSheetHandle}
+      enableDynamicSizing={true}
     >
-      {productInfo &&
-        (isExpanded ? (
-          <ProductFullInfo
-            scannedCode={scannedCode}
-            productInfo={productInfo}
-            matchedCrits={matchedCrits}
-          ></ProductFullInfo>
-        ) : (
-          <ProductShortInfo
-            scannedCode={scannedCode}
-            productInfo={productInfo}
-            matchedCrits={matchedCrits}
-          ></ProductShortInfo>
-        ))}
-      {productInfo === null && <ProductNotFound />}
+      <BottomSheetView>
+        {productInfo &&
+          (isExpanded ? (
+            <ProductFullInfo
+              scannedCode={scannedCode}
+              productInfo={productInfo}
+              matchedCrits={matchedCrits}
+            ></ProductFullInfo>
+          ) : (
+            <ProductShortInfo
+              scannedCode={scannedCode}
+              productInfo={productInfo}
+              matchedCrits={matchedCrits}
+            ></ProductShortInfo>
+          ))}
+        {productInfo === null && <ProductNotFound />}
+      </BottomSheetView>
     </BottomSheet>
   );
 };

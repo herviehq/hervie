@@ -1,4 +1,5 @@
 import { View, Text, StyleSheet, Image } from 'react-native';
+import Animated, { FadeIn } from 'react-native-reanimated';
 
 type Props = {
   scannedCode: string;
@@ -8,7 +9,7 @@ type Props = {
 
 const ProductFullInfo = ({ scannedCode, productInfo, matchedCrits }: Props) => {
   return (
-    <View style={styles.main}>
+    <Animated.View style={styles.main} entering={FadeIn.duration(200)}>
       <Text style={styles.title}>Detalles del producto</Text>
       <View style={styles.content}>
         <View style={styles.productInfo}>
@@ -28,7 +29,14 @@ const ProductFullInfo = ({ scannedCode, productInfo, matchedCrits }: Props) => {
       </View>
 
       <Text style={styles.title}>Cómo va con tus preferencias</Text>
-    </View>
+      <View style={styles.prefsInfo}>
+        {matchedCrits?.map((crit, index) => (
+          <Text style={styles.prefTitle} key={index}>
+            Contiene {crit.nombre_crit.toLowerCase()}.
+          </Text>
+        ))}
+      </View>
+    </Animated.View>
   );
 };
 
@@ -94,6 +102,18 @@ const styles = StyleSheet.create({
     width: 100,
     height: '100%',
     resizeMode: 'contain',
+  },
+  prefsInfo: {
+    width: '100%',
+  },
+  prefTitle: {
+    fontFamily: 'Inter_400Regular',
+    fontSize: 16,
+    marginBottom: 20,
+    backgroundColor: '#fa7a7a',
+    paddingVertical: 6,
+    textAlign: 'center',
+    borderRadius: 10,
   },
   swipeUpText: {
     fontFamily: 'Inter_400Regular',
