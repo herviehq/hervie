@@ -106,6 +106,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#ffffff',
     alignItems: 'center',
+    elevation: 2,
   },
   header: {
     backgroundColor: '#1e1e1e',
