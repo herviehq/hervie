@@ -1,10 +1,21 @@
 import { View, Text, Image, StyleSheet } from 'react-native';
-import { MainButton, SwitchOption } from '../../components/ui-elements';
+import {
+  MainButtonWithLoading,
+  SwitchOption,
+} from '../../components/ui-elements';
+import ErrorPopUp from '../../components/login/errorPopUp';
 import { StatusBar } from 'expo-status-bar';
 import Constants from 'expo-constants';
 import { useState } from 'react';
 import { router } from 'expo-router';
 import { useUser } from '../../hooks/useUser';
+
+const STATES = {
+  INIT: 0,
+  LOADING: 1,
+  INPUT_ERROR: 2,
+  UPDATE_ERROR: 3,
+};
 
 const SettingPrefs = () => {
   const options = {
@@ -16,14 +27,26 @@ const SettingPrefs = () => {
   };
 
   const [selectedOption, setSelectedOption] = useState(0);
+  const [state, setState] = useState(STATES.INIT);
   const { updateUserCondition } = useUser();
 
   const handleSubmitPrefs = async () => {
-    if (selectedOption != 0) {
-      const error = await updateUserCondition(selectedOption);
-      if (!error) {
-        router.replace('/home');
-      }
+    if (selectedOption === 0) {
+      setState(STATES.INPUT_ERROR);
+      return setTimeout(() => {
+        setState(STATES.INIT);
+      }, 2000);
+    }
+
+    setState(STATES.LOADING);
+    const error = await updateUserCondition(selectedOption);
+    if (error) {
+      setState(STATES.UPDATE_ERROR);
+      return setTimeout(() => {
+        setState(STATES.INIT);
+      }, 2000);
+    } else {
+      router.replace('/home');
     }
   };
 
@@ -87,8 +110,26 @@ const SettingPrefs = () => {
               preferencias.'
           />
 
-          <MainButton onPress={handleSubmitPrefs} value='Continuar' />
+          <MainButtonWithLoading
+            onPress={handleSubmitPrefs}
+            value='Continuar'
+            loading={state === STATES.LOADING}
+          />
         </View>
+
+        {state === STATES.INPUT_ERROR && (
+          <ErrorPopUp
+            title='Ocurrió un error.'
+            subtitle='Por favor, seleccioná una opción.'
+          />
+        )}
+
+        {state === STATES.UPDATE_ERROR && (
+          <ErrorPopUp
+            title='Ocurrió un error.'
+            subtitle='Verificá la conexión e intentá de nuevo.'
+          />
+        )}
       </View>
     </>
   );

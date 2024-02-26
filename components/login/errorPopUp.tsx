@@ -1,17 +1,20 @@
 import { View, Text, StyleSheet } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
-const ErrorPopUp = () => {
+type Props = {
+  title: string;
+  subtitle: string;
+};
+
+const ErrorPopUp = ({ title, subtitle }: Props) => {
   return (
     <Animated.View
       style={styles.errorPopUp}
       entering={FadeIn.duration(200)}
       exiting={FadeOut.duration(200)}
     >
-      <Text style={styles.errorTitle}>Ocurrió un error.</Text>
-      <Text style={styles.errorSubtitle}>
-        Verificá los datos ingresados e intentá nuevamente.
-      </Text>
+      <Text style={styles.errorTitle}>{title}</Text>
+      <Text style={styles.errorSubtitle}>{subtitle}</Text>
     </Animated.View>
   );
 };
@@ -21,7 +24,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 20,
     width: '80%',
-    backgroundColor: '#ffffff',
+    backgroundColor: '#1e1e1e',
     padding: 10,
     borderRadius: 10,
     borderColor: '#ffffff',
@@ -31,14 +34,14 @@ const styles = StyleSheet.create({
   errorTitle: {
     fontFamily: 'Inter_400Regular',
     fontSize: 18,
-    color: '#000000',
+    color: '#ffffff',
     marginBottom: 4,
     textAlign: 'center',
   },
   errorSubtitle: {
     fontFamily: 'Inter_400Regular',
     fontSize: 14,
-    color: '#000000',
+    color: '#ffffff',
     marginBottom: 4,
     textAlign: 'center',
   },

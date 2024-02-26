@@ -1,18 +1,40 @@
 import { View, Text, Image, StyleSheet } from 'react-native';
-import { TextInput, MainButton } from '../../components/ui-elements';
+import { TextInput, MainButtonWithLoading } from '../../components/ui-elements';
 import { StatusBar } from 'expo-status-bar';
 import Constants from 'expo-constants';
 import { useState } from 'react';
 import { router } from 'expo-router';
 import { useUser } from '../../hooks/useUser';
+import ErrorPopUp from '../../components/login/errorPopUp';
+
+const STATES = {
+  INIT: 0,
+  LOADING: 1,
+  INPUT_ERROR: 2,
+  UPDATE_ERROR: 3,
+};
 
 const SettingName = () => {
   const [name, setName] = useState('');
+  const [state, setState] = useState(STATES.INIT);
   const { updateUserName } = useUser();
 
   const handleSubmitName = async () => {
+    if (name.length === 0) {
+      setState(STATES.INPUT_ERROR);
+      return setTimeout(() => {
+        setState(STATES.INIT);
+      }, 2000);
+    }
+
+    setState(STATES.LOADING);
     const error = await updateUserName(name.trim());
-    if (!error) {
+    if (error) {
+      setState(STATES.UPDATE_ERROR);
+      return setTimeout(() => {
+        setState(STATES.INIT);
+      }, 2000);
+    } else {
       router.push('/getStarted/settingPrefs');
     }
   };
@@ -36,8 +58,26 @@ const SettingName = () => {
             onChangeText={(newName) => setName(newName)}
           ></TextInput>
 
-          <MainButton onPress={handleSubmitName} value='Continuar' />
+          <MainButtonWithLoading
+            onPress={handleSubmitName}
+            value='Continuar'
+            loading={state === STATES.LOADING}
+          />
         </View>
+
+        {state === STATES.INPUT_ERROR && (
+          <ErrorPopUp
+            title='Ocurrió un error.'
+            subtitle='El nombre no puede quedar vacío.'
+          />
+        )}
+
+        {state === STATES.UPDATE_ERROR && (
+          <ErrorPopUp
+            title='Ocurrió un error.'
+            subtitle='Verificá la conexión e intentá de nuevo.'
+          />
+        )}
       </View>
     </>
   );

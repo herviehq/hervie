@@ -14,7 +14,7 @@ type Props = {
   loading: boolean;
 };
 
-export const LoginButton = (props: Props) => {
+export const MainButtonWithLoading = (props: Props) => {
   return (
     <TouchableOpacity
       style={[styles.submitBtn, props.style]}

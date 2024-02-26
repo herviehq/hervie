@@ -9,7 +9,7 @@ import {
   Image,
   ImageBackground,
 } from 'react-native';
-import { TextInput, LoginButton } from '../components/ui-elements';
+import { TextInput, MainButtonWithLoading } from '../components/ui-elements';
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import ErrorPopUp from '../components/login/errorPopUp';
@@ -78,7 +78,7 @@ const Login = () => {
               onChangeText={(newPass) => setPass(newPass)}
               editable={loginState !== LOGIN_STATES.LOADING}
             ></TextInput>
-            <LoginButton
+            <MainButtonWithLoading
               onPress={handleLogin}
               value='Ingresar'
               loading={loginState === LOGIN_STATES.LOADING}
@@ -86,7 +86,12 @@ const Login = () => {
           </View>
         </View>
 
-        {loginState === LOGIN_STATES.ERROR && <ErrorPopUp />}
+        {loginState === LOGIN_STATES.ERROR && (
+          <ErrorPopUp
+            title='Ocurrió un error.'
+            subtitle='Verificá los datos ingresados e intentá nuevamente.'
+          />
+        )}
       </ImageBackground>
     </>
   );
