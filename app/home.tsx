@@ -30,7 +30,7 @@ const Home = () => {
     <>
       <StatusBar style='dark' translucent={true} hidden={false} />
       <View style={styles.container}>
-        <TopFloatingBanner />
+        <TopFloatingBanner showHelp={scannedCode === null} />
         <HervieCamera
           onBarCodeScanned={onBarCodeScanned}
           setCamera={setCamera}
