@@ -2,6 +2,7 @@
   "expo": {
     "name": "Hervie",
     "slug": "hervie",
+    "owner": "hervie",
     "version": "0.2.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -32,7 +33,7 @@
         "origin": false
       },
       "eas": {
-        "projectId": "6b3910b2-b753-4da5-b715-c26ada900abd"
+        "projectId": "7c6d3696-125e-400e-adc6-2d7fe110131a"
       }
     }
   },
