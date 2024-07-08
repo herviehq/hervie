@@ -14,8 +14,8 @@ type Props = {
 
 const ProductBottomSheet = ({ scannedCode, close, style }: Props) => {
   const bottomSheetRef = useRef(null);
-  const snapPoints = useMemo(() => ['30%', '100%'], []);
-  const snapPointsNotFound = useMemo(() => ['30%'], []);
+  const snapPoints = useMemo(() => ['35%', '100%'], []);
+  const snapPointsNotFound = useMemo(() => ['35%'], []);
   const [isExpanded, setIsExpanded] = useState(false);
   const { checkProduct } = useProduct();
   const [productInfo, setProductInfo] = useState<ProductInfo | null>();

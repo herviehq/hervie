@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { StyleSheet, Text, View, Image } from 'react-native';
-import ProductBottomSheet from '../components/home/productBottomSheet';
-import HervieCamera from '../components/home/hervieCamera';
-import TopFloatingBanner from '../components/home/topFloatingBanner';
+import ProductBottomSheet from '../../components/home/productBottomSheet';
+import HervieCamera from '../../components/home/hervieCamera';
+import TopFloatingBanner from '../../components/home/topFloatingBanner';
 import { StatusBar } from 'expo-status-bar';
 import Constants from 'expo-constants';
 import { BarCodeScanningResult, Camera } from 'expo-camera';
-import { validateBarcode } from '../utils/barcodeUtils';
+import { validateBarcode } from '../../utils/barcodeUtils';
 
 type BarCodeScan = (scanningResult: BarCodeScanningResult) => void;
 

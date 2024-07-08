@@ -24,7 +24,7 @@ export default function HomeLayout() {
     <UserProvider>
       <AuthProvider>
         <Stack screenOptions={{ headerShown: false }} />
-        {IS_DEVELOPMENT === '1' && <DevTools />}
+        {/* {IS_DEVELOPMENT === '1' && <DevTools />} */}
       </AuthProvider>
     </UserProvider>
   );
