@@ -28,7 +28,7 @@ const Home = () => {
 
   return (
     <>
-      <StatusBar style='dark' translucent={true} hidden={false} />
+      <StatusBar style='light' translucent={true} hidden={false} />
       <View style={styles.container}>
         <TopFloatingBanner showHelp={scannedCode === null} />
         <HervieCamera
