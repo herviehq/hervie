@@ -1,4 +1,4 @@
-type Crit = {
+type LegacyCrit = {
   id_crit: number;
   nombre_crit: string;
 };

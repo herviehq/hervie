@@ -19,7 +19,7 @@ const ProductBottomSheet = ({ scannedCode, close, style }: Props) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const { checkProduct } = useProduct();
   const [productInfo, setProductInfo] = useState<ProductInfo | null>();
-  const [matchedCrits, setMatchedCrits] = useState<Crit[] | null>(null);
+  const [matchedCrits, setMatchedCrits] = useState<LegacyCrit[] | null>(null);
 
   const handleSnapPointChange = (index: number) => {
     if (index === 1) {

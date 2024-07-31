@@ -13,7 +13,7 @@ export const getUserInfoByUUID = async (uuid: string) => {
 export const getUserCritsByUUID = async (uuid: string) => {
   let { data, error } = (await supabaseClient.rpc('get_user_crits_by_uuid', {
     param_id: uuid,
-  })) as { data: Crit[]; error: PostgrestError | null };
+  })) as { data: LegacyCrit[]; error: PostgrestError | null };
   return { data, error };
 };
 

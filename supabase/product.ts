@@ -14,6 +14,6 @@ export const getProductCritsByBarcode = async (barcode: number) => {
   const { data, error } = (await supabaseClient.rpc(
     'get_product_crits_by_barcode',
     { param_barcode: barcode }
-  )) as { data: Crit[]; error: PostgrestError | null };
+  )) as { data: LegacyCrit[]; error: PostgrestError | null };
   return { data, error };
 };

@@ -8,7 +8,7 @@ import { useUser } from './useUser';
 export const useProduct = () => {
   const { crits: userCrits } = useUser();
 
-  const matchCrits = (productCrits: Crit[], userCrits: Crit[]) => {
+  const matchCrits = (productCrits: LegacyCrit[], userCrits: LegacyCrit[]) => {
     return userCrits.filter((userCrit) => {
       return productCrits.some((productCrit) => {
         return userCrit.id_crit === productCrit.id_crit; // return the ones with equal id

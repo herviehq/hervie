@@ -4,7 +4,7 @@ import Animated, { FadeIn } from 'react-native-reanimated';
 type Props = {
   scannedCode: string;
   productInfo: ProductInfo | null;
-  matchedCrits: Crit[] | null;
+  matchedCrits: LegacyCrit[] | null;
 };
 
 const ProductInfo = ({ scannedCode, productInfo, matchedCrits }: Props) => {

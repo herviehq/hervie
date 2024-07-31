@@ -9,8 +9,8 @@ import {
 import { PostgrestError, User } from '@supabase/supabase-js';
 
 export type UserContextType = {
-  crits: Crit[] | null | undefined;
-  setCrits: (value: Crit[]) => void;
+  crits: LegacyCrit[] | null | undefined;
+  setCrits: (value: LegacyCrit[]) => void;
   userInfo: UserInfo | null | undefined;
   setUserInfo: (value: UserInfo) => void;
   isFirstTime: boolean | null;
@@ -27,7 +27,7 @@ export const UserContext = createContext<UserContextType | null>(null);
 
 export function UserProvider({ children }: { children: ReactNode }) {
   const [userInfo, setUserInfo] = useState<UserInfo | null>();
-  const [crits, setCrits] = useState<Crit[] | null>();
+  const [crits, setCrits] = useState<LegacyCrit[] | null>();
   const [isFirstTime, setIsFirstTime] = useState<boolean | null>(null);
 
   const fetchUserInfo = async (user: User | null | undefined) => {
