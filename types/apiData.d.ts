@@ -1,5 +1,4 @@
 type Condition = {
-  id: number;
   code: string;
   crits: Crit[];
 };
@@ -24,10 +23,74 @@ type User = {
   createdAt: Date;
   name?: string;
   email: string;
-  conditionId?: number;
+  conditionCode?: string;
 };
 
-type AuthResponse = {
-  data: User | {};
-  error: number | null;
+type JWTToken = string;
+
+type LoginResponse =
+  | {
+      data: {
+        user: User;
+        accessToken: JWTToken;
+      };
+      error: null;
+    }
+  | {
+      data: {};
+      error: number;
+    };
+
+type RegisterResponse =
+  | {
+      data: {
+        user: User;
+      };
+      error: null;
+    }
+  | {
+      data: {};
+      error: number;
+    };
+
+type ProductResponse =
+  | {
+      data: {
+        product: Product;
+      };
+      error: null;
+    }
+  | {
+      data: {};
+      error: number;
+    };
+
+type UserResponse =
+  | {
+      data: {
+        user: User;
+      };
+      error: null;
+    }
+  | {
+      data: {};
+      error: number;
+    };
+
+type ConditionResponse =
+  | {
+      data: {
+        condition: Condition;
+      };
+      error: null;
+    }
+  | {
+      data: {};
+      error: number;
+    };
+
+type UserUpdateData = {
+  name?: string;
+  email?: string;
+  conditionCode?: string;
 }

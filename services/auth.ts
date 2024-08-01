@@ -1,7 +1,7 @@
 import { apiClient } from "./init";
 import { handleError } from "../utils/apiUtils";
 
-const loginWithPassword = async (email: string, password: string) : Promise<AuthResponse> => {
+const loginWithPassword = async (email: string, password: string) : Promise<LoginResponse> => {
   try {
     const { data } = await apiClient.post("/auth/login", {
       email: email,
@@ -14,7 +14,7 @@ const loginWithPassword = async (email: string, password: string) : Promise<Auth
   }
 };
 
-const register = async (email: string, password: string) => {
+const register = async (email: string, password: string) : Promise<RegisterResponse> => {
   try {
     const { data } = await apiClient.post("/auth/register", {
       email: email,
