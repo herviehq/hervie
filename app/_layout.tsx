@@ -8,7 +8,7 @@ import {
 import { IS_DEVELOPMENT } from '@env';
 import DevTools from '../components/devTools';
 import { UserProvider } from '../context/user';
-import { AuthProvider } from '../context/authProvider';
+import { AuthProvider } from '../context/auth';
 
 export default function HomeLayout() {
   let [fontsLoaded, fontError] = useFonts({

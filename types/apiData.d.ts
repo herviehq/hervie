@@ -28,6 +28,11 @@ type User = {
 
 type JWTToken = string;
 
+type Session = {
+  accessToken: JWTToken;
+  expiryDate: Date;
+}
+
 type LoginResponse =
   | {
       data: {

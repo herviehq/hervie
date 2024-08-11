@@ -1,6 +1,6 @@
 import { useEffect, useContext } from 'react';
 import { UserContext, UserContextType } from '../context/user';
-import { AuthContext, AuthContextType } from '../context/authProvider';
+import { AuthContext, AuthContextType } from '../context/auth';
 
 export const useUser = () => {
   const {
