@@ -9,22 +9,22 @@ export const API_ERRORS = {
 export const handleError = (error) => {
   if (error.response) { //Si hay respuesta, el servidor respondio con un codigo de error.
     if (error.response.status === 401) {
-      return { data: {}, error: API_ERRORS.UNAUTHORIZED };
+      return { data: null, error: API_ERRORS.UNAUTHORIZED };
     }
 
     if (error.response.status === 404) {
-      return { data: {}, error: API_ERRORS.NOT_FOUND };
+      return { data: null, error: API_ERRORS.NOT_FOUND };
     }
 
     if (error.response.status === 500) {
-      return { data: {}, error: API_ERRORS.SERVER_ERROR };
+      return { data: null, error: API_ERRORS.SERVER_ERROR };
     }
   }
 
   if (error.request) { //Si no hay respuesta, la peticion fue hecha pero no se obtuvo respuesta.
-    return { data: {}, error: API_ERRORS.CONNECTION_ERROR };
+    return { data: null, error: API_ERRORS.CONNECTION_ERROR };
   }
 
   //Si no hay respuesta ni peticion, ocurrio un error en el cliente.
-  return { data: {}, error: API_ERRORS.CLIENT_ERROR };
+  return { data: null, error: API_ERRORS.CLIENT_ERROR };
 };

@@ -37,7 +37,7 @@ type LoginResponse =
       error: null;
     }
   | {
-      data: {};
+      data: null;
       error: number;
     };
 
@@ -49,7 +49,7 @@ type RegisterResponse =
       error: null;
     }
   | {
-      data: {};
+      data: null;
       error: number;
     };
 
@@ -61,7 +61,7 @@ type ProductResponse =
       error: null;
     }
   | {
-      data: {};
+      data: null;
       error: number;
     };
 
@@ -73,7 +73,7 @@ type UserResponse =
       error: null;
     }
   | {
-      data: {};
+      data: null;
       error: number;
     };
 
@@ -85,7 +85,7 @@ type ConditionResponse =
       error: null;
     }
   | {
-      data: {};
+      data: null;
       error: number;
     };
 
