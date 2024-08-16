@@ -18,8 +18,8 @@ const ProductBottomSheet = ({ scannedCode, close, style }: Props) => {
   const snapPointsNotFound = useMemo(() => ['35%'], []);
   const [isExpanded, setIsExpanded] = useState(false);
   const { checkProduct } = useProduct();
-  const [productInfo, setProductInfo] = useState<ProductInfo | null>();
-  const [matchedCrits, setMatchedCrits] = useState<LegacyCrit[] | null>(null);
+  const [productInfo, setProductInfo] = useState<Product | null>();
+  const [matchedCrits, setMatchedCrits] = useState<Crit[] | null>(null);
 
   const handleSnapPointChange = (index: number) => {
     if (index === 1) {
@@ -31,10 +31,10 @@ const ProductBottomSheet = ({ scannedCode, close, style }: Props) => {
 
   const handleCheck = async () => {
     if (scannedCode) {
-      const product = await checkProduct(parseInt(scannedCode));
+      const { product, matchedCrits } = await checkProduct(scannedCode);
       if (product) {
-        setProductInfo(product.productInfo);
-        setMatchedCrits(product.matchedCrits);
+        setProductInfo(product);
+        setMatchedCrits(matchedCrits);
       } else {
         setProductInfo(null);
       }

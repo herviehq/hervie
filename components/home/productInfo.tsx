@@ -3,8 +3,8 @@ import Animated, { FadeIn } from 'react-native-reanimated';
 
 type Props = {
   scannedCode: string;
-  productInfo: ProductInfo | null;
-  matchedCrits: LegacyCrit[] | null;
+  productInfo: Product | null;
+  matchedCrits: Crit[] | null;
 };
 
 const ProductInfo = ({ scannedCode, productInfo, matchedCrits }: Props) => {
@@ -21,10 +21,10 @@ const ProductInfo = ({ scannedCode, productInfo, matchedCrits }: Props) => {
           <View style={styles.content}>
             <View style={styles.productInfo}>
               <Text style={styles.productName}>
-                {productInfo?.nombre_producto}
+                {productInfo?.name}
               </Text>
               <Text style={styles.productBrand}>
-                {productInfo?.marca_producto}
+                {productInfo?.brand}
               </Text>
             </View>
             <Image
@@ -41,7 +41,7 @@ const ProductInfo = ({ scannedCode, productInfo, matchedCrits }: Props) => {
         <View style={styles.prefsList}>
           {matchedCrits?.map((crit, index) => (
             <Text style={styles.prefName} key={index}>
-              {crit.nombre_crit}.
+              {crit.name}.
             </Text>
           ))}
         </View>

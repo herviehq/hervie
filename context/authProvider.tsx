@@ -4,7 +4,13 @@ import { loginWithPassword } from "../services/auth";
 
 export type AuthContextType = {
   session: Session | null | undefined;
-  signInWithPassword: (email: string, password: string) => Promise<LoginResponse> | null;
+  signInWithPassword: (email: string, password: string) => Promise<{
+    noUserName: boolean,
+    noUserCondition: boolean,
+    error: null
+  } | {
+    error: number
+  }> | null;
   signOut: () => Promise<void> | null;
 };
 
@@ -43,15 +49,18 @@ export const AuthProvider = ({ children }: any) => {
         accessToken: data.accessToken,
         expiryDate: new Date(new Date().setDate(new Date().getDate() + 7)), //El token expira en 7 dias.
       };
+      console.log(session);
       try {
         await AsyncStorage.setItem("session", JSON.stringify(session));
         setSession(session);
       } catch (error) {
         console.error("AsyncStorage setItem error:", error);
       }
-      return { data, error }
+      const noUserName = data.user.name === null;
+      const noUserCondition = data.user.conditionCode === null;
+      return { noUserName, noUserCondition, error }
     }
-    return { data, error }
+    return { error }
   };
 
   const signOut = async () => {

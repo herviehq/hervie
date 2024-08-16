@@ -7,8 +7,8 @@ import {
 } from '@expo-google-fonts/inter';
 import { IS_DEVELOPMENT } from '@env';
 import DevTools from '../components/devTools';
-import { UserProvider } from '../context/user';
-import { AuthProvider } from '../context/auth';
+import { UserProvider } from '../context/userProvider';
+import { AuthProvider } from '../context/authProvider';
 
 export default function HomeLayout() {
   let [fontsLoaded, fontError] = useFonts({

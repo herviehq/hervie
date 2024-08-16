@@ -4,17 +4,18 @@ import { Dimensions, Image, StyleSheet } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useAuth } from '../hooks/useAuth';
 import { useEffect, useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const Index = () => {
   const { session } = useAuth();
-  const { userInfo } = useUser();
+  const { user } = useUser();
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
-    if (session !== undefined && userInfo !== undefined) {
+    if (session !== undefined && user !== undefined) {
       setIsReady(true);
     }
-  }, [session, userInfo]);
+  }, [session, user]);
 
   return (
     <>
@@ -25,7 +26,7 @@ const Index = () => {
       ></Image>
       {isReady &&
         (session ? (
-          userInfo?.nombre !== null && userInfo?.id_condicion !== null ? (
+          user?.name !== null && user?.conditionCode !== null ? (
             <Redirect href='/home' />
           ) : (
             <Redirect href='/getStarted/settingName' />

@@ -14,17 +14,25 @@ export type UserContextType = {
   setUserName: (
     name: string,
     accessToken: JWTToken
-  ) => Promise<number | null | undefined>;
+  ) => Promise<{error: number | null}> | undefined;
 
   setUserCondition: (
     conditionCode: string,
     accessToken: JWTToken
-  ) => Promise<number | null | undefined>;
+  ) => Promise<{error: number | null}> | undefined;
 
-  fetchData: (accessToken: JWTToken) => void;
+  fetchData: (accessToken: JWTToken | null) => void;
 };
 
-export const UserContext = createContext<UserContextType | null>(null);
+export const UserContext = createContext<UserContextType>({
+  condition: null,
+  user: null,
+  isFirstTime: null,
+  setIsFirstTime: ()=>undefined,
+  setUserName: ()=>undefined,
+  setUserCondition: ()=>undefined,
+  fetchData: ()=>undefined,
+});
 
 export function UserProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>();
@@ -86,6 +94,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
   };
 
   const updateUserName = async (name: string, accessToken: JWTToken | null) => {
+    console.log(accessToken);
     if (accessToken) {
       const { data, error } = await updateCurrentUser({ name: name }, accessToken);
       if (!error && data) {
@@ -96,8 +105,9 @@ export function UserProvider({ children }: { children: ReactNode }) {
           console.error("AsyncStorage setItem error:", error);
         }
       }
-      return error;
+      return { error };
     }
+    return { error:99 };
   };
 
   const updateUserCondition = async (conditionCode: string, accessToken: JWTToken | null) => {
@@ -106,8 +116,9 @@ export function UserProvider({ children }: { children: ReactNode }) {
       if (!error) {
         fetchUserInfo(accessToken);
       }
-      return error;
+      return { error };
     }
+    return { error:99 };
   };
 
   const fetchData = (accessToken: JWTToken | null) => {

@@ -22,7 +22,7 @@ const LOGIN_STATES = {
 
 const Login = () => {
   const { signInWithPassword } = useAuth();
-  const { userInfo } = useUser();
+  const { user } = useUser();
   const [email, setEmail] = useState('');
   const [pass, setPass] = useState('');
   const [loginState, setLoginState] = useState(LOGIN_STATES.INIT);
@@ -30,12 +30,15 @@ const Login = () => {
   const handleLogin = async () => {
     setLoginState(LOGIN_STATES.LOADING);
     const signIn = await signInWithPassword(email, pass);
-    if (signIn && !signIn.error) {
-      if (userInfo?.nombre !== null && userInfo?.id_condicion !== null) {
-        router.replace('/home');
-      } else {
+    if (signIn && signIn.error === null) {
+      const {noUserName, noUserCondition} = signIn;
+      console.log(noUserName);
+      if (noUserName || noUserCondition) {
         router.replace('/getStarted/settingName');
+      } else {
+        router.replace('/home');
       }
+      
     } else {
       setLoginState(LOGIN_STATES.ERROR);
       setTimeout(() => {

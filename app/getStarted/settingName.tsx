@@ -28,14 +28,15 @@ const SettingName = () => {
     }
 
     setState(STATES.LOADING);
-    const error = await updateUserName(name.trim());
-    if (error) {
+    const update = await updateUserName(name.trim());
+
+    if (update && !update.error) {
+      router.push('/getStarted/settingPrefs');
+    } else {
       setState(STATES.UPDATE_ERROR);
       return setTimeout(() => {
         setState(STATES.INIT);
       }, 2000);
-    } else {
-      router.push('/getStarted/settingPrefs');
     }
   };
 

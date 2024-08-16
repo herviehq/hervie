@@ -1,44 +1,46 @@
 import { useEffect, useContext } from 'react';
-import { UserContext, UserContextType } from '../context/user';
-import { AuthContext, AuthContextType } from '../context/auth';
+import { UserContext, UserContextType } from '../context/userProvider';
+import { AuthContext, AuthContextType } from '../context/authProvider';
 
 export const useUser = () => {
   const {
-    crits,
-    setCrits,
-    userInfo,
-    setUserInfo,
+    condition,
+    user,
     isFirstTime,
     setIsFirstTime,
     setUserName,
     setUserCondition,
     fetchData,
   } = useContext(UserContext) as UserContextType;
-  const { user } = useContext(AuthContext) as AuthContextType;
+  const { session } = useContext(AuthContext) as AuthContextType;
 
   const disableFirstTime = () => {
     setIsFirstTime(false);
   };
 
   useEffect(() => {
-    fetchData(user);
-  }, [user]);
+    let token = null;
+    if (session) {
+      token = session.accessToken;
+    }
+    fetchData(token);
+  }, [session]);
 
   const updateUserName = async (name: string) => {
-    if (user) {
-      return await setUserName(user, name);
+    if (session) {
+      return await setUserName(name, session.accessToken);
     }
   };
 
-  const updateUserCondition = async (conditionId: number) => {
-    if (user) {
-      return await setUserCondition(user, conditionId);
+  const updateUserCondition = async (conditionCode: string) => {
+    if (session) {
+      return await setUserCondition(conditionCode, session.accessToken);
     }
   };
 
   return {
-    crits,
-    userInfo,
+    condition,
+    user,
     isFirstTime,
     disableFirstTime,
     updateUserName,

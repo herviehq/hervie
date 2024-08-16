@@ -19,19 +19,19 @@ const STATES = {
 
 const SettingPrefs = () => {
   const options = {
-    OLV: 1,
-    LAV: 2,
-    OVV: 3,
-    VEG: 4,
-    CST: 5,
+    OLV: 'OLV',
+    LAV: 'LAV',
+    OVV: 'OVV',
+    VEG: 'VEG',
+    CST: 'CST',
   };
 
-  const [selectedOption, setSelectedOption] = useState(0);
+  const [selectedOption, setSelectedOption] = useState('');
   const [state, setState] = useState(STATES.INIT);
   const { updateUserCondition } = useUser();
 
   const handleSubmitPrefs = async () => {
-    if (selectedOption === 0) {
+    if (selectedOption === '') {
       setState(STATES.INPUT_ERROR);
       return setTimeout(() => {
         setState(STATES.INIT);
@@ -39,14 +39,15 @@ const SettingPrefs = () => {
     }
 
     setState(STATES.LOADING);
-    const error = await updateUserCondition(selectedOption);
-    if (error) {
+    const update = await updateUserCondition(selectedOption);
+
+    if (update && !update.error) {
+      router.push('/home');
+    } else {
       setState(STATES.UPDATE_ERROR);
       return setTimeout(() => {
         setState(STATES.INIT);
       }, 2000);
-    } else {
-      router.replace('/home');
     }
   };
 
