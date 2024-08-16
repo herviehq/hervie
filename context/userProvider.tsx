@@ -94,7 +94,6 @@ export function UserProvider({ children }: { children: ReactNode }) {
   };
 
   const updateUserName = async (name: string, accessToken: JWTToken | null) => {
-    console.log(accessToken);
     if (accessToken) {
       const { data, error } = await updateCurrentUser({ name: name }, accessToken);
       if (!error && data) {

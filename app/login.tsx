@@ -32,7 +32,6 @@ const Login = () => {
     const signIn = await signInWithPassword(email, pass);
     if (signIn && signIn.error === null) {
       const {noUserName, noUserCondition} = signIn;
-      console.log(noUserName);
       if (noUserName || noUserCondition) {
         router.replace('/getStarted/settingName');
       } else {

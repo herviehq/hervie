@@ -49,7 +49,6 @@ export const AuthProvider = ({ children }: any) => {
         accessToken: data.accessToken,
         expiryDate: new Date(new Date().setDate(new Date().getDate() + 7)), //El token expira en 7 dias.
       };
-      console.log(session);
       try {
         await AsyncStorage.setItem("session", JSON.stringify(session));
         setSession(session);

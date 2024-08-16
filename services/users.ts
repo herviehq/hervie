@@ -30,7 +30,6 @@ const updateCurrentUser = async (updateData: UserUpdateData, accessToken: JWTTok
 
     return { data, error: null };
   } catch (error) {
-    console.log(error);
     return handleError(error);
   }
 };
