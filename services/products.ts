@@ -3,7 +3,7 @@ import { handleError } from "../utils/apiUtils";
 
 const getProductByCode = async (code: string, accessToken: JWTToken) : Promise<ProductResponse> => {
   try {
-    const { data } = await apiClient.get("/products", {
+    const { data:apiData } = await apiClient.get("/products", {
       headers: {
         Authorization: `Bearer ${accessToken}`,
       },
@@ -11,6 +11,7 @@ const getProductByCode = async (code: string, accessToken: JWTToken) : Promise<P
         code: code,
       }
     });
+    const data = apiData.data;
 
     return { data, error: null };
   } catch (error) {

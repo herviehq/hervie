@@ -3,11 +3,12 @@ import { handleError } from "../utils/apiUtils";
 
 const getCurrentUser = async (accessToken: JWTToken) : Promise<UserResponse> => {
   try {
-    const { data } = await apiClient.get("/users/me", {
+    const { data:apiData } = await apiClient.get("/users/me", {
       headers: {
         Authorization: `Bearer ${accessToken}`,
       },
     });
+    const data = apiData.data;
 
     return { data, error: null };
   } catch (error) {
@@ -17,12 +18,13 @@ const getCurrentUser = async (accessToken: JWTToken) : Promise<UserResponse> => 
 
 const updateCurrentUser = async (updateData: UserUpdateData, accessToken: JWTToken) : Promise<UserResponse> => {
   try {
-    const { data } = await apiClient.patch("/users/me", {
+    const { data:apiData } = await apiClient.patch("/users/me", {
       headers: {
         Authorization: `Bearer ${accessToken}`,
       },
       data: updateData,
     });
+    const data = apiData.data;
 
     return { data, error: null };
   } catch (error) {

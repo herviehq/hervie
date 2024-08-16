@@ -3,7 +3,7 @@ import { handleError } from "../utils/apiUtils";
 
 const getConditionByCode = async (code: string, accessToken: JWTToken) : Promise<ConditionResponse> => {
   try {
-    const { data } = await apiClient.get("/conditions", {
+    const { data:apiData } = await apiClient.get("/conditions", {
       headers: {
         Authorization: `Bearer ${accessToken}`,
       },
@@ -11,6 +11,7 @@ const getConditionByCode = async (code: string, accessToken: JWTToken) : Promise
         code: code
       },
     });
+    const data = apiData.data;
 
     return { data, error: null };
   } catch (error) {
