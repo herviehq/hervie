@@ -8,8 +8,7 @@
       "developmentClient": true,
       "distribution": "internal",
       "env": {
-        "SUPABASE_URL": "https://kumaeushbpnnseztwxem.supabase.co",
-        "SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt1bWFldXNoYnBubnNlenR3eGVtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MDM4OTY3OTQsImV4cCI6MjAxOTQ3Mjc5NH0.YOcUw821n8PGNPnDkwx6IXXq-2K81clPHwFrPFXGIZ4"
+        "API_URL": "https://hervie-api.onrender.com"  
       }
     },
     "preview": {
@@ -18,8 +17,7 @@
         "image": "latest"
       },
       "env": {
-        "SUPABASE_URL": "https://kumaeushbpnnseztwxem.supabase.co",
-        "SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt1bWFldXNoYnBubnNlenR3eGVtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MDM4OTY3OTQsImV4cCI6MjAxOTQ3Mjc5NH0.YOcUw821n8PGNPnDkwx6IXXq-2K81clPHwFrPFXGIZ4"
+        "API_URL": "https://hervie-api.onrender.com"
       }
     },
     "production": {}
