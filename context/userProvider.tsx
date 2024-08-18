@@ -47,14 +47,13 @@ export function UserProvider({ children }: { children: ReactNode }) {
         try {
           await AsyncStorage.setItem("user", JSON.stringify(data.user));
           setUser(data.user);
+          return;
         } catch (error) {
           console.error("AsyncStorage setItem error:", error);
         }
       }
     }
-    if (accessToken === null) {
-      setUser(null);
-    }
+    return setUser(null);
   };
 
   const fetchCondition = async (accessToken: JWTToken | null) => {

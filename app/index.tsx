@@ -25,8 +25,8 @@ const Index = () => {
         source={require('../assets/splash.png')}
       ></Image>
       {isReady &&
-        (session ? (
-          user?.name !== null && user?.conditionCode !== null ? (
+        (session && user ? (
+          user.name !== null && user.conditionCode !== null ? (
             <Redirect href='/home' />
           ) : (
             <Redirect href='/getStarted/settingName' />
