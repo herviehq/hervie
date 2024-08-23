@@ -1,9 +1,15 @@
-import { useState } from 'react';
 import { StyleSheet, Text, View, Image } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
-import Constants from 'expo-constants';
+import { useUser } from '../../hooks/useUser';
+import moment from 'moment';
+import { getConditionName } from '../../utils/apiUtils';
 
 const Cuenta = () => {
+  const { user } = useUser();
+
+  const memberFrom = moment(user?.createdAt).format('DD/MM/YYYY');
+  const conditionName = getConditionName(user?.conditionCode);
+
   return (
     <>
       <StatusBar style='dark' translucent={false} hidden={false} />
@@ -11,18 +17,18 @@ const Cuenta = () => {
         <Image source={require('../../assets/user-banner.png')} style={styles.userBanner}></Image>
         <View style={styles.userInfo}>
           <View style={styles.userInfoHeader}>
-            <Text style={styles.userName}>Tomás</Text>
-            <Text style={styles.userID}>#7</Text>
+            <Text style={styles.userName}>{user?.name}</Text>
+            <Text style={styles.userID}>#{user?.hervieid}</Text>
           </View>
           <Text style={styles.userInfoAboutTitle}>Acerca de mí</Text>
           <View style={styles.userInfoAbout}>
             <View style={styles.userInfoAboutRow}>
               <Text style={styles.userInfoAboutKey}>Miembro desde:</Text>
-              <Text  style={styles.userInfoAboutValue}>13/3/2024</Text>
+              <Text  style={styles.userInfoAboutValue}>{memberFrom}</Text>
             </View>
             <View style={styles.userInfoAboutRow}>
               <Text style={styles.userInfoAboutKey}>Dieta actual:</Text>
-              <Text style={styles.userInfoAboutValue}>Ovo-lacto-vegetariana</Text>
+              <Text style={styles.userInfoAboutValue}>{conditionName}</Text>
             </View>
           </View>
           <Text style={styles.userInfoLogout}>Cerrar sesión</Text>
